@@ -29,16 +29,20 @@ Alle ledninger krysser tørrfallsbeltet langs land. Mange krysser også selve Po
 
 ## Manifoldplass
 
-- **Forutsetning:** Manifolden står i hølet ved holmen i innløpet til Pollen, på ca. 5–6 m under sjøkartnull. Det tilsvarer ca. 6–8 m under middelvann, avhengig av tidevannet.
-- **Slakk i ledningene:** For å løfte manifolden til overflaten ved høyvann trengs minst ca. 1,5 × (6,7 + 3) ≈ **15 m** slakk i hver ledning. De bør ligge i en kontrollert sløyfe på bunnen.
-- **Statisk trykk** i manifolden blir ca. 10,7 bar (102,2 + 7 m). Det er godt innenfor PN16.
+- **Norgeskart-profilene** starter alle i samme punkt (UTM33 ca. 793 190 / 7 822 634), på **−2,5 moh.** (NN2000). Sjøkartnull ligger typisk 1,5–2 m under NN2000 i Finnmark (sjekk i Kartverkets *Se havnivå*). Det betyr trolig **bare rundt 1 m vann ved laveste lavvann**, noe som er for grunt med tanke på sjøis og propeller.
+- Like øst for punktet, 40–90 m ut langs traseene mot Pollkaia og Pollen 9, er det **−4,8 til −5,1 moh.** Sjøkartet viser et høl på 5–6,7 m under sjøkartnull ved holmen.
+- **Anbefaling:** Plasser manifolden der det er minst ca. 3 m vann ved laveste lavvann. Bekreft plassen med lodding i fase 1. Flyttes manifolden noen titalls meter, endrer det trykket i nettet bare marginalt.
+- **Slakk i ledningene:** For å løfte manifolden til overflaten ved høyvann trengs minst ca. 1,5 × (dybde ved høyvann) i slakk, typisk **10–15 m** per ledning. De bør ligge i en kontrollert sløyfe på bunnen.
+- **Statisk trykk** i manifolden blir ca. 10,3–10,7 bar, avhengig av dybden. Det er godt innenfor PN16.
 - Stikkledningene går fra manifolden ut over tørrfallet i Pollen. De første ca. 20–50 m ligger på dypere vann. Deretter **graves de ned** gjennom tørrfallet til hvert landtak.
 
 ## Konsekvenser for beregningene
 
 - Høyde og lengde er ikke endret. Ledningene på tørrfallet ligger på ca. 0 moh. i de eksisterende høydeprofilene, og det stemmer.
-- `manifold_kote_moh` i `data.json` er satt til −7 for å regne riktig statisk trykk. Trykk og kapasitet ved husene påvirkes ikke.
+- `manifold_kote_moh` i `data.json` er satt til −2,5 (fra Norgeskart). Den brukes bare til statisk trykk i manifolden.
+- Høydeprofilene fra Norgeskart bekrefter tørrfallet. Pollholmen 6 og 8, Pollen 17 og Pollen 57/25 har 135–320 m uten høydedata i Pollen, og det er i praksis tørrfall og fjære.
+- **Nordmannsnes-ledningen** krysser bukta på opptil **ca. 32 m dybde**. Det krever kontrollert senking, lodd dimensjonert for dybden, og en skjøtemetode som tåler å bli lagt på dypt vann.
 
 ## Åpne punkter
 
-Se [09](09-avklaringer-og-beslutninger.md) Å3, Å5 og Å14–Å16.
+Se [09](09-avklaringer-og-beslutninger.md) Å3, Å5, Å14–Å16 og Å17.
