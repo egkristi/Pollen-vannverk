@@ -163,5 +163,5 @@ Tillegg for slakk ved manifold (løfting), landtak og kapp: regn 5–10 % ekstra
 - 32 mm stikkledning, 0,5 l/s: Δh ≈ 31 m (3,0 bar), bølgehastighet a ≈ 325 m/s.
 - 32 mm stikkledning, 1,0 l/s (beredskapsuttak): Δh ≈ 61 m (6,0 bar), bølgehastighet a ≈ 325 m/s.
 - hovedledning, 3 l/s: Δh ≈ 23 m (2,3 bar), bølgehastighet a ≈ 325 m/s.
-- Høyeste statiske innvendige trykk (ved manifold, -4,0 moh.): ca. 10,4 bar. Med langsom stenging (> 5–10 s) blir trykkstøtet en brøkdel av verdiene over. Hurtigstengende ventiler (magnetventiler, kvartomdreining smekket igjen) på beredskapsuttaket kan gi trykk over PN16 og skal unngås.
+- Høyeste statiske innvendige trykk (ved manifold, -7,0 moh.): ca. 10,7 bar. Med langsom stenging (> 5–10 s) blir trykkstøtet en brøkdel av verdiene over. Hurtigstengende ventiler (magnetventiler, kvartomdreining smekket igjen) på beredskapsuttaket kan gi trykk over PN16 og skal unngås.
 

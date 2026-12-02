@@ -78,7 +78,7 @@ Ved normal bruk går mindre enn 1 l/s gjennom hovedledningen, og da er tapet bar
 ## Trykkstøt
 
 - Bølgehastigheten i PE100 SDR11 er ca. 325 m/s.
-- Stenges en Ø32-ledning brått ved 1 l/s, kan trykket stige ca. 6 bar. Med statisk trykk på inntil 10,4 bar blir det over PN16.
+- Stenges en Ø32-ledning brått ved 1 l/s, kan trykket stige ca. 6 bar. Med statisk trykk på inntil 10,7 bar blir det over PN16.
 - **Tiltak:** Ventilene på Uttak 1 skal stenge langsomt (spindel eller girbetjent, minst 5–10 sekunder). Bruk ikke magnetventiler eller kvartomdreiningsventiler som "smekkes" igjen. Varsle om dette ved uttaket.
 - Hovedledningen ved 3 l/s gir ca. 2,3 bar ved momentan stenging. Det er ufarlig.
 

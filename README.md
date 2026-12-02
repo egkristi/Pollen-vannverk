@@ -10,8 +10,8 @@ Privat, selvfallsbasert vannforsyning fra **Pollvannet (102,2 moh.)** til 12 hus
 
 - **Kilde:** Pollvannet, inntak med grovsil fortøyd i vannsøylen. Ingen strøm, ingen pumper, ren selvfallsforsyning.
 - **Hovedledning:** PE100-RC Ø90 SDR11 (PN16), 2,65 km, først bratt ned (ca. 500 m på land) og deretter langs sjøbunnen til Pollen.
-- **Fordeling:** Manifold under vann, fortøyd utenfor skjæret i Pollen, der det er frostfritt. Den kan løftes til overflaten for å betjene ventilene. Hver husstand har egen ledning med egen stengeventil.
-- **Stikkledninger:** Ø32 som standard. Hver husstand kan velge Ø40 eller Ø50. Russehamnklubben får Ø40 og Nordmannsnes (2 hus) en felles Ø50.
+- **Fordeling:** Manifold under vann, fortøyd i hølet (ca. 5–6,7 m) ved holmen i innløpet til Pollen, der det er frostfritt. Den kan løftes til overflaten for å betjene ventilene. Hver husstand har egen ledning med egen stengeventil.
+- **Stikkledninger:** Graves ned gjennom tørrfallet i Pollen og i fjæra. Ø32 som standard. Hver husstand kan velge Ø40 eller Ø50. Russehamnklubben får Ø40 og Nordmannsnes (2 hus) en felles Ø50.
 - **I hvert hus:** To uttak. **Uttak 1** har fullt trykk (5–10 bar) for beredskap, slange og spyling. **Uttak 2** går via trykkreduksjonsventil (4–5 bar), filter og UV til husholdningen.
 
 ## Nøkkeltall (alternativ A, anbefalt)
@@ -51,6 +51,7 @@ flowchart LR
 | [07 Prosjektplan](docs/07-prosjektplan.md) | Faser, leveranser, beslutningspunkter og gjennomføring (uten datoer) |
 | [08 Risiko](docs/08-risiko.md) | Risikoregister med tiltak |
 | [09 Avklaringer og beslutninger](docs/09-avklaringer-og-beslutninger.md) | Beslutningslogg og åpne spørsmål |
+| [10 Sjøtrasé og dybder](docs/10-sjotrase-og-dybder.md) | Dybder fra sjøkartet, tørrfall i Pollen, manifoldplass, ankring og akvakultur |
 | [FDV](fdv/README.md) | Forvaltning, drift og vedlikehold: årshjul, sjekklister, prøvetaking, beredskap, registre |
 | [Organisering](organisering/README.md) | Forslag til organisering, vedtekter og avtalemaler |
 | [Beregninger](beregninger/README.md) | Beregningsmodell (Python), inndata og resultater |

@@ -9,6 +9,10 @@
   <path d="M560,240 C555,190 575,140 620,130 C665,125 690,165 680,215 C670,240 610,250 560,240 Z" fill="#efe6d8" stroke="#b9ad99"/>
   <path d="M900,215 C890,170 910,130 950,125 C985,125 995,170 985,205 Z" fill="#efe6d8" stroke="#b9ad99"/>
   <ellipse cx="478" cy="238" rx="12" ry="8" fill="#efe6d8" stroke="#b9ad99"/>
+  <!-- Tørrfall i Pollen -->
+  <path d="M398,300 C430,285 520,280 562,300 C575,380 590,470 600,560 C600,620 560,660 520,690 C470,700 420,690 396,660 C392,560 392,420 398,300 Z" fill="#7fbf9e" fill-opacity="0.55" stroke="#5a9c7b" stroke-dasharray="4 3"/>
+  <text x="440" y="640" font-size="11" fill="#2f6b4f">Tørrfall (tørrlegges</text>
+  <text x="440" y="654" font-size="11" fill="#2f6b4f">ved lavvann)</text>
   <!-- Innsjø -->
   <ellipse cx="190" cy="740" rx="70" ry="38" fill="#a9cdeb" stroke="#6f9cc4"/>
   <!-- Stedsnavn -->
@@ -16,7 +20,7 @@
     <text x="140" y="745">Pollvannet</text>
     <text x="150" y="762" font-size="11">102,2 moh.</text>
     <text x="285" y="610">Pollholmen</text>
-    <text x="455" y="520">Pollen</text>
+    <text x="460" y="530">Pollen</text>
     <text x="585" y="122">Russehamnklubben</text>
     <text x="880" y="112">Nordmannsnes</text>
     <text x="720" y="520">Rognsund, Alta kommune</text>
@@ -63,24 +67,28 @@
   <circle cx="470" cy="252" r="11" fill="#ffffff" stroke="#191919" stroke-width="2.5"/>
   <text x="464" y="257" font-size="12" font-weight="bold" fill="#191919">M</text>
   <text x="300" y="196" font-size="11" fill="#191919">Fordelingsmanifold</text>
-  <text x="300" y="210" font-size="10" fill="#666666">(under vann, fortøyd, kan løftes)</text>
+  <text x="300" y="210" font-size="10" fill="#666666">(i høl ca. 5–6,7 m, fortøyd, kan løftes)</text>
   <!-- Inntak -->
   <circle cx="215" cy="712" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
   <text x="228" y="700" font-size="11" fill="#191919">Inntak m/filter</text>
+  <!-- Ankringsplass Russehamna -->
+  <text x="700" y="150" font-size="16" fill="#9b3fb0">⚓</text>
+  <text x="716" y="150" font-size="10.5" fill="#666666">Ankringsplass (sjøkart)</text>
   <!-- Nordpil -->
   <g transform="translate(60,70)">
     <path d="M0,-30 L10,8 L0,0 L-10,8 Z" fill="#191919"/>
     <text x="-5" y="26" font-size="14" font-weight="bold" fill="#191919">N</text>
   </g>
   <!-- Tegnforklaring -->
-  <g transform="translate(700,640)" font-size="12" fill="#191919">
-    <rect x="-12" y="-24" width="300" height="160" fill="#ffffff" stroke="#cccccc" rx="4"/>
+  <g transform="translate(700,622)" font-size="12" fill="#191919">
+    <rect x="-12" y="-24" width="300" height="184" fill="#ffffff" stroke="#cccccc" rx="4"/>
     <text x="0" y="-4" font-weight="bold">Tegnforklaring</text>
     <line x1="0" y1="18" x2="40" y2="18" stroke="#257de0" stroke-width="6"/><text x="50" y="22">Hovedledning Ø90, 2,65 km</text>
     <line x1="0" y1="42" x2="40" y2="42" stroke="#00a888" stroke-width="2.5"/><text x="50" y="46">Stikkledning Ø32 (Ø40/Ø50 valgfritt)</text>
     <line x1="0" y1="66" x2="40" y2="66" stroke="#f2a600" stroke-width="3"/><text x="50" y="70">Russehamnklubben Ø40, 782 m</text>
     <line x1="0" y1="90" x2="40" y2="90" stroke="#ec4647" stroke-width="3.5"/><text x="50" y="94">Nordmannsnes Ø50, 2,11 km</text>
     <rect x="14" y="104" width="12" height="12" fill="#191919"/><text x="50" y="115">Husstand (12 totalt)</text>
+    <rect x="4" y="126" width="32" height="14" fill="#7fbf9e" fill-opacity="0.55" stroke="#5a9c7b" stroke-dasharray="4 3"/><text x="50" y="138">Tørrfall – ledninger graves ned</text>
   </g>
   <text x="20" y="805" font-size="11" fill="#666666">Skjematisk egen tegning – ikke i målestokk. Kartgrunnlag: se norgeskart.no (Kartverket). Traseer omtrentlige.</text>
 </svg>
