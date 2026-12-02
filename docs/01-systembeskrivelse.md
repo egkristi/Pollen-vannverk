@@ -60,13 +60,15 @@ Lengdene er målt fra manifolden langs tegnet trasé. Koten er terrenghøyden ve
 - Manifolden er laget i PE eller syrefast stål (316L). Den har Ø90 innløp med hovedventil og en mekanisk vannmåler, og **13–14 utløp**: 11 husstandsledninger (Nordmannsnes har én felles ledning), 1–2 reserveutløp og 1 spyleutløp.
 - Alle ventiler er kuleventiler i PE/PVC-U eller 316, ikke messing (avsinking i sjøvann). Hver ventil er merket med hus-ID i graverte skilt.
 - Manifolden er fortøyd til bolt i skjæret og til bunnlodd, og har oppdrift. Den skal ligge under isen og propellsonen ved laveste lavvann. Tidevannet her er ca. 2–3 m og må kontrolleres.
+- Ifølge sjøkartet er det et høl på ca. 5–6,7 m under sjøkartnull ved holmen i innløpet til Pollen. Det er den foreslåtte manifoldplassen (se [10 Sjøtrasé og dybder](10-sjotrase-og-dybder.md)).
 - **Slakk i alle ledninger** (minst 1,5 × dybden + tidevann), så manifolden kan løftes til overflaten fra båt uten å strekke rørene.
-- Ved høyeste vannstand er det statiske trykket inne i manifolden ca. 10,4 bar. Alle deler skal være PN16.
+- Ved høyeste vannstand er det statiske trykket inne i manifolden ca. 10,7 bar. Alle deler skal være PN16.
 
 ## Stikkledninger
 
 - PE100-RC SDR11 PN16, levert i kveil og skjøtet med elektromuffe eller speilsveis, eller med klemkoblinger godkjent for PE og sjøvann.
 - Ledningene ligger på sjøbunnen med lodd og samles der de går parallelt. Ved landtaket legges de frostfritt eller isoleres, med varmekabel fra huset der det ikke er dybde nok.
+- **Selve Pollen er stort sett tørrfall** og tørrlegges ved lavvann. Ledningene over tørrfallet og gjennom fjærebeltet ved hvert landtak **må graves ned** i bunnen, eller dekkes tungt der det er fjell, så de er beskyttet mot frost, isfot og isskuring (se [10](10-sjotrase-og-dybder.md)).
 - **Pollen 9:** Traseen går over 19,6 moh. like før huset på 15–17 moh. Det er et lite høybrekk der luft kan samle seg. Legg ledningen jevnt stigende helt fram, eller sett et luftepunkt ved huset.
 - **Nordmannsnes:** Traseen går ut fra manifolden i sjøen og ligger stort sett på sjøbunnen. Den har en liten topp på ca. 3,5 moh. etter ca. 700 m og stiger de siste ca. 250 m opp til 16,3 moh. like før husene (ca. 10 moh.). Trykket er godt nok. Luft kan samle seg i toppen ved husene når forbruket er lavt, så legg ledningen jevnt stigende helt fram eller sett et luftepunkt ved husene.
 

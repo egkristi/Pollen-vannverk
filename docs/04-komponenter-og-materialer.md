@@ -3,7 +3,7 @@
 ## Krav som gjelder alle deler
 
 - Alle deler som er i kontakt med vann skal være **godkjent for drikkevann**, for eksempel med Nordic Poly Mark for PE-rør og deler.
-- Trykkklasse **PN16** overalt. Statisk trykk er inntil ca. 10,4 bar, og trykkstøt kommer i tillegg.
+- Trykkklasse **PN16** overalt. Statisk trykk er inntil ca. 10,7 bar, og trykkstøt kommer i tillegg.
 - Det som står i sjøvann skal tåle korrosjon: PE, PVC-U, syrefast stål 316/316L eller bronse som tåler sjøvann. **Ikke vanlig messing.**
 - Det som står i dagen eller i grunt vann skal tåle UV-lys og is.
 
@@ -52,6 +52,7 @@
 - Betonglodd (to-delt, med bolter i 316 eller belagt) og gummiinnlegg mot røret.
 - Avstand og vekt dimensjoneres i detaljprosjektet ut fra strøm, bølger og om røret skal ligge stabilt også når det er fylt med luft (under legging). Typisk ligger loddene med noen få meters mellomrom.
 - Tettere lodd og ekstra overdekning ved landtak, i bølgesonen og i sund med strøm.
+- **Tørrfall** (selve Pollen og fjærebeltet ved alle landtak): ledningene graves ned, eller dekkes med pukk eller stein der det er fjell (se [10](10-sjotrase-og-dybder.md)).
 
 ## Husinstallasjon
 
@@ -74,6 +75,7 @@ Mengdene er beregnet fra målte traselengder. **Legg til 5–10 %** for slakk ve
 | 9 | Skjøtedeler, elektromuffer, flenser | 1 | rs | | |
 | 10 | Grøft og frostsikring, landdel hovedledning (ca. 500 m) | 500 | m | | |
 | 11 | Landtak og grøfter ved hus (11 stk.) | 11 | stk | | |
+| 11b | Nedgraving av ledninger i tørrfall i Pollen og i fjærebeltet (lengde etter oppmåling) | | m | | |
 | 12 | Lufteventil i frostfri boks (Nordmannsnes) | 1 | stk | | |
 | 13 | Husinstallasjon (per husstand, se 05) | 12 | stk | | |
 | 14 | Dykker-/båttjenester for legging og fortøyning | 1 | rs | | |

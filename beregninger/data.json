@@ -4,7 +4,7 @@
     "kilde_vannstand_moh": 102.2,
     "dim_vannstand_moh": 101.7,
     "_dim_vannstand": "0,5 m margin for lav vannstand i Pollvannet (vinter/tørke). Avklares ved befaring.",
-    "manifold_kote_moh": -4.0,
+    "manifold_kote_moh": -7.0,
     "ruhet_mm": 0.007,
     "viskositet_m2s": 1.52e-6,
     "_viskositet": "Vann ved ca. 5 °C (konservativt vs. 10 °C).",

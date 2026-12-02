@@ -20,3 +20,5 @@ Sannsynlighet (S) og konsekvens (K) er vurdert på en skala fra 1 til 5. Risiko 
 | R14 | Uenighet om kostnader og ansvar mellom husstandene | 3 | 3 | 9 | Tydelige vedtekter og tilknytningsavtaler før bygging |
 | R15 | Ulykke ved dykking, båt eller bratt terreng | 2 | 5 | 10 | SHA-plan, sertifiserte dykkere, sikring i terrenget |
 | R16 | Tørke eller lav vannstand i Pollvannet | 1 | 3 | 3 | 0,5 m margin i beregningene. Inntaket legges dypt nok. Forbruket er lite sammenlignet med tilsiget. |
+| R17 | Ledninger i tørrfallet i Pollen og i fjæra fryser eller rives løs av is ved lavvann om vinteren | 4 | 4 | 16 | Graves ned i bunnen eller dekkes tungt. Spylestrøm. Befaring ved lavvann før detaljprosjektet. |
+| R18 | Ankerskade i ankringsplassen i Russehamna eller Innerpollen, eller fra fortøyningene i akvakulturområdet | 2 | 4 | 8 | Traseen legges utenfor disse områdene. Merket i sjøkart og skiltet. |
