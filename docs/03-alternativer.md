@@ -62,7 +62,7 @@ Avgreiningene til husene er Ø32. Stammelengdene er **anslått** og må måles.
 
 Pollen og Pollholmen kobles som i A. Russehamnklubben og Nordmannsnes deler en Ø63-stamme (ca. 600 m) fram til der traseene skiller lag.
 
-**Vurdering:** C sparer ca. 600 m rør der traseene uansett går sammen, og gir Russehamnklubben litt mer vann på beredskapsuttaket (1,07 mot 0,78 l/s). Til gjengjeld trengs en avgreining med stengeventil. Den bør stå på land med frostfri spindelventil (gatekappe) heller enn i sjøen. Høydeprofilene tyder på at de to traseene ikke starter på samme sted (se [09](09-avklaringer-og-beslutninger.md)), så dette må avklares først.
+**Vurdering:** C sparer ca. 600 m rør der traseene uansett går sammen, og gir Russehamnklubben litt mer vann på beredskapsuttaket (1,07 mot 0,78 l/s). Til gjengjeld trengs en avgreining med stengeventil. Den bør stå på land med frostfri spindelventil (gatekappe) heller enn i sjøen. Begge traseene starter i sjøen ved manifolden og følger hverandre langs kysten. Hvor de skilles, må måles (se [09](09-avklaringer-og-beslutninger.md)).
 
 ## Sammenligning
 

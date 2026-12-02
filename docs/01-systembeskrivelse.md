@@ -68,7 +68,7 @@ Lengdene er målt fra manifolden langs tegnet trasé. Koten er terrenghøyden ve
 - PE100-RC SDR11 PN16, levert i kveil og skjøtet med elektromuffe eller speilsveis, eller med klemkoblinger godkjent for PE og sjøvann.
 - Ledningene ligger på sjøbunnen med lodd og samles der de går parallelt. Ved landtaket legges de frostfritt eller isoleres, med varmekabel fra huset der det ikke er dybde nok.
 - **Pollen 9:** Traseen går over 19,6 moh. like før huset på 15–17 moh. Det er et lite høybrekk der luft kan samle seg. Legg ledningen jevnt stigende helt fram, eller sett et luftepunkt ved huset.
-- **Nordmannsnes:** Traseen har en topp på 16,3 moh. nær starten, og en mindre topp på ca. 3,5 moh. Trykket er godt nok, men luft kan samle seg når forbruket er lavt. Dette krever en automatisk lufteventil i en frostfri boks, eller en annen trasé (se [09](09-avklaringer-og-beslutninger.md)).
+- **Nordmannsnes:** Traseen går ut fra manifolden i sjøen og ligger stort sett på sjøbunnen. Den har en liten topp på ca. 3,5 moh. etter ca. 700 m og stiger de siste ca. 250 m opp til 16,3 moh. like før husene (ca. 10 moh.). Trykket er godt nok. Luft kan samle seg i toppen ved husene når forbruket er lavt, så legg ledningen jevnt stigende helt fram eller sett et luftepunkt ved husene.
 
 ## Husinstallasjon
 
