@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" font-family="DejaVu Sans, Arial, sans-serif">
+  <title>Inntak i Pollvannet – prinsipp</title>
+  <desc>Flytende/elevert inntak fortøyd i vannsøylen, under is og over bunnslam, med grovsil og filter.</desc>
+  <rect width="1000" height="520" fill="#ffffff"/>
+  <!-- Vann -->
+  <path d="M0,120 L760,120 C800,180 840,260 880,330 L0,330 Z" fill="#dcebf7"/>
+  <rect x="0" y="112" width="760" height="22" fill="#f4f8fc" stroke="#9bbbd8"/>
+  <text x="12" y="106" font-size="11" fill="#666666">Vannflate ca. 102,2 moh.  –  islag vinter (opptil ca. 1 m, kontrolleres)</text>
+  <!-- Bunn -->
+  <path d="M0,330 L880,330 C900,360 920,390 1000,400 L1000,520 L0,520 Z" fill="#c9bba3"/>
+  <path d="M0,330 L700,330" stroke="#8a7a62"/>
+  <text x="12" y="350" font-size="11" fill="#191919">Bunn / slam</text>
+  <!-- Terreng ut -->
+  <path d="M760,120 C800,110 860,105 1000,130 L1000,400 C920,390 900,360 880,330 C840,260 800,180 760,120 Z" fill="#efe6d8" stroke="#b9ad99"/>
+  <!-- Inntak -->
+  <rect x="250" y="210" width="90" height="46" rx="10" fill="#ffffff" stroke="#191919" stroke-width="2.5"/>
+  <text x="258" y="230" font-size="11" fill="#191919">Silkurv</text>
+  <text x="258" y="246" font-size="10" fill="#666666">grovsil 2–5 mm</text>
+  <circle cx="295" cy="180" r="14" fill="#f2a600" stroke="#191919"/>
+  <line x1="295" y1="194" x2="295" y2="210" stroke="#191919"/>
+  <text x="318" y="176" font-size="11" fill="#191919">Oppdrift</text>
+  <rect x="270" y="300" width="50" height="28" fill="#999999" stroke="#191919"/>
+  <line x1="295" y1="300" x2="295" y2="256" stroke="#191919" stroke-width="2"/>
+  <text x="330" y="318" font-size="11" fill="#191919">Lodd/forankring – inntak ≥ 1 m over bunn</text>
+  <line x1="130" y1="134" x2="130" y2="210" stroke="#191919" stroke-dasharray="3 3"/>
+  <text x="140" y="180" font-size="11" fill="#191919">≥ 1–2 m under laveste is</text>
+  <!-- Ledning -->
+  <path d="M340,233 C450,240 560,300 700,325 C780,330 820,240 860,180 L1000,180" fill="none" stroke="#257de0" stroke-width="7"/>
+  <text x="520" y="290" font-size="11" fill="#191919">Ø90 lagt med lodd langs bunnen</text>
+  <!-- Filterhus -->
+  <rect x="890" y="158" width="70" height="44" fill="#ffffff" stroke="#191919" stroke-width="2"/>
+  <text x="897" y="176" font-size="10.5" fill="#191919">Filter-</text>
+  <text x="897" y="190" font-size="10.5" fill="#191919">hus (alt.)</text>
+  <text x="700" y="80" font-size="11" fill="#191919">Utløpsterskel: ledningen skal gå ut av vannet</text>
+  <text x="700" y="95" font-size="11" fill="#191919">UNDER vannflaten (ingen hevert)</text>
+  <line x1="800" y1="100" x2="850" y2="178" stroke="#191919"/>
+  <text x="700" y="225" font-size="10.5" fill="#666666">Grøft gjennom terskelen, under vannflaten</text>
+  <!-- Notater -->
+  <g font-size="11" fill="#191919" transform="translate(12,410)">
+    <text x="0" y="0" font-weight="bold">Prinsipper</text>
+    <text x="0" y="18">• Inntaket henger i vannsøylen – fri for bunnslam, under isen og under overflatesjikt med alger/løv.</text>
+    <text x="0" y="36">• Grovsil på inntaket. Finfilter enten ved inntak (løftbart) eller hos hver husstand (anbefalt: begge, se FDV).</text>
+    <text x="0" y="54">• Inntak og første del av ledningen må kunne løftes med båt for rengjøring av sil. Merkebøye sommer.</text>
+    <text x="0" y="72">• Ingen strøm: ingen pumpe, UV eller elektronikk ved inntak. Trykkhøyde 102 m gir selvfall hele veien.</text>
+    <text x="0" y="96" fill="#666666" font-size="10">Prinsippskisse, egen tegning – ikke i målestokk.</text>
+  </g>
+</svg>
