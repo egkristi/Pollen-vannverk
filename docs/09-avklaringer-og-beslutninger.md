@@ -15,13 +15,14 @@
 | D9 | Stedet er Pollen i Rognsund, Alta kommune | Prosjekteier |
 | D10 | Repoet er offentlig. Ingen kartutsnitt eller bilder fra tredjepart, og ingen personopplysninger. | Prosjekteier |
 | D11 | Alternativ B (stammer) og C (hybrid) er dokumentert som alternativer | Prosjekteier |
+| D12 | Høydeprofilen for Nordmannsnes går fra manifolden (laveste punkt) til husene (høyeste punkt). Profilen var lagt inn baklengs og er rettet. | Prosjekteier |
 
 ## Åpne spørsmål
 
 | # | Spørsmål | Hvorfor det betyr noe | Forslag |
 |---|---|---|---|
 | Å1 | Deler de to Nordmannsnes-husene én Ø50 helt fram, og hvor lange er ledningene til hvert av dem fra der de skilles? | Kapasitet og eierskap | Beregnet med felles Ø50 og 2 × 30 m Ø32 |
-| Å2 | Høydeprofilen for Nordmannsnes starter på 7,5 moh. og har en topp på 16,3 moh., mens Russehamnklubben starter i sjøen. Går de to traseene ut fra manifolden på samme måte? | Luft i høybrekk, og om alternativ C er mulig | Vurdere en trasé som går rundt høyden, eller lufteventil i frostfri boks |
+| Å2 | Nordmannsnes-traseen passerer 16,3 moh. like før husene (ca. 10 moh.). Hvor ligger høybrekket i forhold til husene, og hvor skilles traseen fra Russehamnklubben? | Luft i høybrekk, og lengden på en felles stamme i alternativ C | Luftepunkt ved husene. Måle hvor traseene skilles. |
 | Å3 | Hvor dypt ligger manifoldplassen, og hvor stort er tidevannet og strømmen ved skjæret? | Fortøyning, slakk, is og propell | Dybdelodding i fase 1 |
 | Å4 | Hvor tykk blir isen, hvor mye varierer vannstanden, og hvor dypt kan inntaket legges i Pollvannet? | Inntaksdybde og trykkmargin | Befaring vinter og sommer |
 | Å5 | Krysser sjøtraseen farled (hovedled eller biled) i Rognsundet? | Hvem som er havnemyndighet | Spørre Kystverket og Alta havn |
