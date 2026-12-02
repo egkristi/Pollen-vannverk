@@ -2,9 +2,11 @@
 
 Privat, selvfallsbasert vannforsyning fra **Pollvannet (102,2 moh.)** til 12 husstander i **Pollen, Pollholmen, Russehamnklubben og Nordmannsnes** i Rognsund, Alta kommune.
 
-> **Status:** Forprosjekt / utkast. Lengder og høyder er målt i Google Earth og er ikke innmålt. Alle tall må verifiseres i detaljprosjekteringen før bestilling og bygging. Se [åpne avklaringer](docs/09-avklaringer-og-beslutninger.md).
+> **Status:** Forprosjekt / utkast. Lengder og høyder kommer fra Norgeskart (stikkledninger) og Google Earth (hovedledningen) og er ikke innmålt. Alle tall må verifiseres i detaljprosjekteringen før bestilling og bygging. Se [åpne avklaringer](docs/09-avklaringer-og-beslutninger.md).
 
 ![Skjematisk systemkart](figurer/systemkart-skjematisk.svg)
+
+![Stikkledninger i plan](figurer/traseer-plan.svg)
 
 ## Kort fortalt
 
@@ -18,13 +20,13 @@ Privat, selvfallsbasert vannforsyning fra **Pollvannet (102,2 moh.)** til 12 hus
 
 | | Verdi |
 |---|---|
-| Statisk trykk ved husene | 8,0–9,9 bar |
-| Trykk når alle 12 bruker 0,25 l/s samtidig | 5,1–7,1 bar (krav: ≥ 2 bar) |
+| Statisk trykk ved husene | 7,9–10,0 bar |
+| Trykk når alle 12 bruker 0,25 l/s samtidig | 5,1–7,2 bar (krav: ≥ 2 bar) |
 | Mest per husstand, alle samtidig, ≥ 2 bar overalt | ca. 0,35 l/s (21 l/min) |
-| Beredskapsuttak, ett hus, 3 bar igjen | ca. 0,6–1,1 l/s |
+| Beredskapsuttak, ett hus, 3 bar igjen | ca. 0,7–1,1 l/s |
 | Samlet kapasitet (12 × 0,35 l/s, ≥ 2 bar overalt) | ca. 4,2 l/s |
 | Vannvolum i hovedledningen | 11,3 m³ (ca. 2,4 døgns forbruk ved full bruk) |
-| Rørmengde | 2 653 m Ø90 + 2 080 m Ø50 + 782 m Ø40 + 3 302 m Ø32 |
+| Rørmengde | 2 653 m Ø90 + 2 036 m Ø50 + 716 m Ø40 + 3 069 m Ø32 |
 
 Fullstendige tall står i [beregninger/resultater.md](beregninger/resultater.md).
 
@@ -33,8 +35,8 @@ flowchart LR
   K[(Pollvannet<br/>102,2 moh.)] --> I[Inntak<br/>grovsil + filter]
   I -->|Ø90 · 2 653 m| M{{Manifold<br/>under vann<br/>13–14 ventiler}}
   M -->|Ø32–50| G[9 husstander<br/>Pollen / Pollholmen]
-  M -->|Ø40 · 782 m| R[Russehamnklubben]
-  M -->|Ø50 · 2 110 m| N[Nordmannsnes<br/>2 husstander]
+  M -->|Ø40 · 716 m| R[Russehamnklubben]
+  M -->|Ø50 · 2 066 m| N[Nordmannsnes<br/>2 husstander]
   G & R & N --> H[Husinstallasjon<br/>Uttak 1: fullt trykk<br/>Uttak 2: PRV + filter + UV]
 ```
 
@@ -60,7 +62,7 @@ flowchart LR
 
 - Alle figurer i `figurer/` er **egne tegninger og egne beregningsplott**. Repoet inneholder ingen kartutsnitt, flyfoto eller satellittbilder fra Google, Kartverket eller andre.
 - Kartgrunnlag kan ses på [norgeskart.no](https://norgeskart.no/?backgroundLayer=topo&lon=793379.4061101344&lat=7821420.28936096&rotation=0&zoom=12) (Kartverket). Traseene er tegnet i et Google Earth-prosjekt med begrenset tilgang ([be om tilgang](https://earth.google.com/earth/d/1xs1vzWtgjYZZiKYpO6t2f9T4HuiuKw84?usp=sharing)).
-- Lengder og høyder er hentet fra egne målinger i Google Earth og ligger som tall i `beregninger/data.json`.
+- Stikkledningene: høydeprofiler (x, y, z langs egne tegnede traseer) er eksportert fra norgeskart.no og ligger i `beregninger/hoydeprofiler/`. Høydedata © Kartverket, gjengitt etter Kartverkets vilkår for fri bruk med navngivelse (CC BY 4.0). Hovedledningen er målt i Google Earth og ligger som tall i `beregninger/data.json`.
 - Repoet inneholder ingen personopplysninger. Husstandene er angitt med adresse eller stedsnavn.
 - Det er ikke valgt lisens ennå. Inntil en lisens er lagt til, gjelder vanlig opphavsrett.
 

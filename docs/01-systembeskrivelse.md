@@ -17,21 +17,25 @@ Pollen vannverk skal levere drikkevann og beredskapsvann til 12 husstander (boli
 
 ## Husstander
 
-Lengdene er målt fra manifolden langs tegnet trasé. Koten er terrenghøyden ved huset.
+Lengder, høyder og traseer er hentet fra høydeprofiler eksportert fra norgeskart.no (NN2000), se `beregninger/hoydeprofiler/`. Lengdene er målt fra manifolden langs tegnet trasé. Koten er terrenghøyden der traseen ender ved huset. "Uten data" er strekninger der kartet mangler høyde, i praksis tørrfall og fjære.
 
-| ID | Husstand | Område | Ledning (m) | Kote (moh.) | Høyeste punkt på traseen (moh.) | Standard dimensjon |
-|---|---|---|---:|---:|---:|---|
-| P2 | Pollholmen 2 | Pollholmen | 181 | 3,9 | 3,9 | Ø32 |
-| P6 | Pollholmen 6 | Pollholmen | 416 | 5,8 | 5,8 | Ø32 |
-| P8 | Pollholmen 8 | Pollholmen | 561 | 2,5 | 2,5 | Ø32 |
-| PK | Pollkaia | Pollen | 170 | 1,1 | 1,1 | Ø32 |
-| P10 | Pollen 10 | Pollen | 226 | 5,2 | 5,2 | Ø32 |
-| P5 | Pollen 5 | Pollen | 324 | 2,8 | 2,8 | Ø32 |
-| P9 | Pollen 9 | Pollen | 396 | 15–17 (17 brukt) | 19,6 | Ø32 |
-| P5725 | Pollen 57/25 (hytte) | Pollen | 419 | 7,8 | 7,8 | Ø32 |
-| P17 | Pollen 17 | Pollen | 550 | 12,4 | 12,4 | Ø32 |
-| RHK | Russehamnklubben | Russehamn | 782 | 19,9 | 19,9 | Ø40 |
-| NN1, NN2 | Nordmannsnes (2 hus) | Nordmannsnes | 2 110 (felles) | ca. 10 | 16,3 | Ø50 felles |
+| ID | Husstand | Område | Ledning (m) | Kote (moh.) | Høyeste punkt (moh.) | Dypeste punkt (moh.) | Uten data (m) | Standard dimensjon |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| P2 | Pollholmen 2 | Pollholmen | 173 | 8,2 | 8,2 | −5,5 | 0 | Ø32 |
+| P6 | Pollholmen 6 | Pollholmen | 386 | 10,8 | 11,1 | −3,0 | 155 | Ø32 |
+| P8 | Pollholmen 8 | Pollholmen | 548 | 7,4 | 7,4 | −2,5 | 320 | Ø32 |
+| PK | Pollkaia | Pollen | 173 | 0,1 | 0,1 | −5,1 | 0 | Ø32 |
+| P10 | Pollen 10 | Pollen | 218 | 5,5 | 5,5 | −4,8 | 0 | Ø32 |
+| P5 | Pollen 5 | Pollen | 258 | 4,9 | 4,9 | −4,8 | 30 | Ø32 |
+| P9 | Pollen 9 | Pollen | 374 | **17 brukt** (profilen ender på 5,2) | 10,6 | −5,1 | 0 | Ø32 |
+| P5725 | Pollen 57/25 (hytte) | Pollen | 366 | 3,9 | 3,9 | −4,8 | 135 | Ø32 |
+| P17 | Pollen 17 | Pollen | 513 | 9,6 | 9,6 | −3,2 | 260 | Ø32 |
+| RHK | Russehamnklubben | Russehamn | 716 | 20,8 | 20,8 | −4,7 | 0 | Ø40 |
+| NN1, NN2 | Nordmannsnes (2 hus) | Nordmannsnes | 2 066 (felles) | ca. 10 | 13,4 | −31,8 | 60 | Ø50 felles |
+
+**Pollen 9:** Huset er oppgitt å ligge på 15–17 moh., men Norgeskart-profilen ender på 5,2 moh. Beregningene bruker 17 moh. til dette er avklart (se [09](09-avklaringer-og-beslutninger.md)).
+
+![Stikkledninger i plan](../figurer/traseer-plan.svg)
 
 ![Høydeprofiler](../figurer/hoydeprofiler-stikkledninger.svg)
 
@@ -60,17 +64,17 @@ Lengdene er målt fra manifolden langs tegnet trasé. Koten er terrenghøyden ve
 - Manifolden er laget i PE eller syrefast stål (316L). Den har Ø90 innløp med hovedventil og en mekanisk vannmåler, og **13–14 utløp**: 11 husstandsledninger (Nordmannsnes har én felles ledning), 1–2 reserveutløp og 1 spyleutløp.
 - Alle ventiler er kuleventiler i PE/PVC-U eller 316, ikke messing (avsinking i sjøvann). Hver ventil er merket med hus-ID i graverte skilt.
 - Manifolden er fortøyd til bolt i skjæret og til bunnlodd, og har oppdrift. Den skal ligge under isen og propellsonen ved laveste lavvann. Tidevannet her er ca. 2–3 m og må kontrolleres.
-- Ifølge sjøkartet er det et høl på ca. 5–6,7 m under sjøkartnull ved holmen i innløpet til Pollen. Det er den foreslåtte manifoldplassen (se [10 Sjøtrasé og dybder](10-sjotrase-og-dybder.md)).
+- Startpunktet til alle traseene i Norgeskart ligger på ca. **−2,5 moh.** (NN2000). Det er trolig bare rundt 1 m under laveste lavvann, og kan være for grunt med tanke på is. Like øst for det er det −4,8 til −5,1 moh. Sjøkartet viser et høl på 5–6,7 m ved holmen. Manifoldplassen må bekreftes med lodding (se [10 Sjøtrasé og dybder](10-sjotrase-og-dybder.md)).
 - **Slakk i alle ledninger** (minst 1,5 × dybden + tidevann), så manifolden kan løftes til overflaten fra båt uten å strekke rørene.
-- Ved høyeste vannstand er det statiske trykket inne i manifolden ca. 10,7 bar. Alle deler skal være PN16.
+- Statisk trykk inne i manifolden er ca. 10,3 bar. Alle deler skal være PN16.
 
 ## Stikkledninger
 
 - PE100-RC SDR11 PN16, levert i kveil og skjøtet med elektromuffe eller speilsveis, eller med klemkoblinger godkjent for PE og sjøvann.
 - Ledningene ligger på sjøbunnen med lodd og samles der de går parallelt. Ved landtaket legges de frostfritt eller isoleres, med varmekabel fra huset der det ikke er dybde nok.
 - **Selve Pollen er stort sett tørrfall** og tørrlegges ved lavvann. Ledningene over tørrfallet og gjennom fjærebeltet ved hvert landtak **må graves ned** i bunnen, eller dekkes tungt der det er fjell, så de er beskyttet mot frost, isfot og isskuring (se [10](10-sjotrase-og-dybder.md)).
-- **Pollen 9:** Traseen går over 19,6 moh. like før huset på 15–17 moh. Det er et lite høybrekk der luft kan samle seg. Legg ledningen jevnt stigende helt fram, eller sett et luftepunkt ved huset.
-- **Nordmannsnes:** Traseen går ut fra manifolden i sjøen og ligger stort sett på sjøbunnen. Den har en liten topp på ca. 3,5 moh. etter ca. 700 m og stiger de siste ca. 250 m opp til 16,3 moh. like før husene (ca. 10 moh.). Trykket er godt nok. Luft kan samle seg i toppen ved husene når forbruket er lavt, så legg ledningen jevnt stigende helt fram eller sett et luftepunkt ved husene.
+- **Pollen 9:** Profilen går over en topp på 10,6 moh. og ned til 5,2 moh. der traseen ender. Ligger huset på 15–17 moh., stiger ledningen videre opp til huset. Unngå lommer der luft kan samle seg, og sett eventuelt et luftepunkt ved huset.
+- **Nordmannsnes:** Traseen følger Russehamnklubben-ledningen de første ca. 595 m. Deretter krysser den bukta på sjøbunnen, med **dypeste punkt ca. 32 m under havet**, før den går i land og stiger til 13,4 moh. like før husene (ca. 10 moh.). Luft kan samle seg i toppen ved husene når forbruket er lavt. Legg ledningen jevnt stigende fram til toppen, og sett et luftepunkt der eller ved husene. På dypt vann må rør, skjøter og lodd tåle trykket fra sjøen utenfor og bli lagt kontrollert. Netto belastning på røret er likevel bare ca. 10 bar.
 
 ## Husinstallasjon
 

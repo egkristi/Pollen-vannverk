@@ -5,6 +5,7 @@
 | [`data.json`](data.json) | Inndata: parametere, rørdimensjoner, husstander (lengde, kote, høydeprofil) og alternativene A/B/C som segmenter |
 | [`hydraulikk.py`](hydraulikk.py) | Beregningsmodell. Skriver `resultater.md` og figurene i `../figurer/` |
 | [`resultater.md`](resultater.md) | Genererte resultater. Skal ikke redigeres for hånd. |
+| [`hoydeprofiler/`](hoydeprofiler/) | Høydeprofiler (x, y, z i EUREF89 UTM33 / NN2000) per stikkledning, eksportert fra norgeskart.no. Høydedata © Kartverket (CC BY 4.0). `null` betyr at kartet mangler høyde (tørrfall/fjære). |
 
 ## Kjøring
 
@@ -22,7 +23,7 @@ python3 beregninger/hydraulikk.py
 
 ## Endre forutsetninger
 
-- **Nye målinger:** Oppdater `lengde_m`, `kote_moh`, `hoyeste_punkt_moh` og `profil` per husstand.
+- **Nye målinger:** Eksporter ny høydeprofil fra norgeskart.no til `hoydeprofiler/`, og oppdater `lengde_m`, `kote_moh` og `hoyeste_punkt_moh` per husstand (tabellen "Traseer fra Norgeskart" i resultater.md viser verdiene fra CSV-filene).
 - **Ny dimensjon for ett hus:** Endre `dim` i segmentet for huset under `alternativer.A`.
 - **Nytt hus:** Legg til en husstand under `husstander`, og et segment i hvert alternativ.
 - **Andre krav:** Endre `min_trykk_bar`, `dim_forbruk_ls` og så videre under `parametre`.

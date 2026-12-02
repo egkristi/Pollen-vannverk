@@ -29,6 +29,35 @@ HUS_IDS = [h["id"] for h in DATA["husstander"]]
 MAIN = DATA["hovedledning"]
 
 
+# ---------------------------------------------------------------- traseer (Norgeskart-CSV)
+def les_trase(rel: str) -> dict:
+    """Leser x,y,z-CSV (EUREF89 UTM33, NN2000). z kan være 'null' (mangler data)."""
+    import csv
+    pts = []
+    with open(ROOT / rel, encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            if not r.get("x"):
+                continue
+            z = None if r["z"] in ("null", "") else float(r["z"])
+            pts.append((float(r["x"]), float(r["y"]), z))
+    s, avst, uten = 0.0, [0.0], 0.0
+    for a, b in zip(pts, pts[1:]):
+        d = math.hypot(b[0] - a[0], b[1] - a[1])
+        s += d
+        avst.append(s)
+        if a[2] is None or b[2] is None:
+            uten += d
+    zs = [p[2] for p in pts if p[2] is not None]
+    return {"pts": pts, "avst": avst, "lengde": s, "z_slutt": zs[-1], "z_maks": max(zs),
+            "z_min": min(zs), "uten_data": uten}
+
+
+TRASE = {}
+for _h in DATA["husstander"]:
+    if "profil_csv" in _h and _h["profil_csv"] not in TRASE:
+        TRASE[_h["profil_csv"]] = les_trase(_h["profil_csv"])
+
+
 # ---------------------------------------------------------------- grunnformler
 def friksjonsfaktor(re: float, d: float) -> float:
     if re < 2300:
@@ -218,6 +247,25 @@ def rapport() -> tuple[str, dict]:
     w(f"- Dimensjonerende samtidig forbruk: alle 12 husstander × {f2(P['dim_forbruk_ls'])} l/s = {f2(12*P['dim_forbruk_ls'])} l/s (svært konservativt).")
     w(f"- Minimum krav: {f1(P['min_trykk_bar'])} bar ved innføring.\n")
 
+    w("## Traseer fra Norgeskart\n")
+    w("Høydeprofiler eksportert fra norgeskart.no (Kartverket), NN2000. Negative høyder er dybde i sjø. \"Uten data\" er strekning der kartet ikke har høyde, i praksis tørrfall og fjære.\n")
+    w("| Husstand | Lengde (m) | Slutt (moh.) | Høyeste (moh.) | Dypeste (moh.) | Uten data (m) | Kote brukt (moh.) |")
+    w("|---|---:|---:|---:|---:|---:|---:|")
+    sett = set()
+    for h in DATA["husstander"]:
+        rel = h.get("profil_csv")
+        if not rel or rel in sett:
+            continue
+        sett.add(rel)
+        t = TRASE[rel]
+        navn = h["navn"] if h["id"] != "NN1" else "Nordmannsnes (felles)"
+        w(f"| {navn} | {t['lengde']:.0f} | {f1(t['z_slutt'])} | {f1(t['z_maks'])} | {f1(t['z_min'])} | {t['uten_data']:.0f} | {f1(h['kote_moh'])} |")
+    w("")
+    for h in DATA["husstander"]:
+        if h.get("merknad"):
+            w(f"- **{h['navn']}:** {h['merknad']}")
+    w("")
+
     res = {alt: scenario_tabeller(alt) for alt in "ABC"}
     summary = {}
 
@@ -292,8 +340,11 @@ def rapport() -> tuple[str, dict]:
                         (3.0, "90", "hovedledning, 3 l/s")]:
         dh, a = trykkstot_m(q, dim)
         w(f"- {txt}: Δh ≈ {dh:.0f} m ({f1(bar(dh))} bar), bølgehastighet a ≈ {a:.0f} m/s.")
+    dyp = min(t["z_min"] for t in TRASE.values()) if TRASE else P["manifold_kote_moh"]
+    w(f"- Dypeste punkt i nettet: {f1(dyp)} moh. (Nordmannsnes-ledningen). Innvendig overtrykk der er ca. {f1(bar(P['kilde_vannstand_moh'] - dyp))} bar, "
+      f"men sjøen presser utenfra med ca. {f1(-dyp * 1.025 / M_PER_BAR)} bar. Røret belastes derfor med ca. {f1(bar(P['kilde_vannstand_moh'] - dyp) + dyp * 1.025 / M_PER_BAR)} bar netto, som er godt innenfor PN16.")
     stat_m = bar(P["kilde_vannstand_moh"] - P["manifold_kote_moh"])
-    w(f"- Høyeste statiske innvendige trykk (ved manifold, {f1(P['manifold_kote_moh'])} moh.): ca. {f1(stat_m)} bar. "
+    w(f"- Statisk innvendig trykk ved manifolden ({f1(P['manifold_kote_moh'])} moh.): ca. {f1(stat_m)} bar. "
       "Med langsom stenging (> 5–10 s) blir trykkstøtet en brøkdel av verdiene over. "
       "Hurtigstengende ventiler (magnetventiler, kvartomdreining smekket igjen) på beredskapsuttaket kan gi trykk over PN16 og skal unngås.\n")
     return "\n".join(L), summary
@@ -349,28 +400,121 @@ def figurer(summary: dict) -> None:
     ax.legend(frameon=False, fontsize=8.5, loc="upper right")
     lagre(fig, "hoydeprofil-hovedledning.svg")
 
-    # 2 Høydeprofiler stikkledninger (små multipler)
-    hus_m_prof = [h for h in DATA["husstander"] if "profil" in h]
+    # 2 Høydeprofiler stikkledninger (små multipler) fra Norgeskart-CSV
+    hus_m_prof = []
+    sett = set()
+    for h in DATA["husstander"]:
+        if h.get("profil_csv") and h["profil_csv"] not in sett:
+            sett.add(h["profil_csv"])
+            hus_m_prof.append(h)
     n = len(hus_m_prof)
     cols = 4
     rows = math.ceil(n / cols)
-    fig, axs = plt.subplots(rows, cols, figsize=(12, 2.4 * rows), sharey=True)
+    fig, axs = plt.subplots(rows, cols, figsize=(12, 2.5 * rows))
     for ax, h in zip(axs.flat, hus_m_prof):
-        px = [p[0] for p in h["profil"]]
-        pz = [p[1] for p in h["profil"]]
-        ax.fill_between(px, pz, -1, color="#efe6d8", lw=0)
-        ax.plot(px, pz, color=S1, lw=2)
+        t = TRASE[h["profil_csv"]]
+        xs = t["avst"]
+        zs = [p[2] for p in t["pts"]]
+        # sammenhengende biter (None = mangler data)
+        bit_x, bit_z = [], []
+        for x, z in zip(xs + [None], zs + [None]):
+            if z is None:
+                if bit_x:
+                    ax.fill_between(bit_x, bit_z, [min(0, min(bit_z)) - 1] * len(bit_x),
+                                    where=[zz >= 0 for zz in bit_z], color="#efe6d8", lw=0)
+                    ax.fill_between(bit_x, bit_z, [0] * len(bit_x), where=[zz < 0 for zz in bit_z],
+                                    color="#dcebf7", lw=0)
+                    ax.plot(bit_x, bit_z, color=S1, lw=2)
+                bit_x, bit_z = [], []
+            else:
+                bit_x.append(x)
+                bit_z.append(z)
+        # strekninger uten data
+        for i in range(len(xs) - 1):
+            if zs[i] is None or zs[i + 1] is None:
+                ax.axvspan(xs[i], xs[i + 1], color="#7fbf9e", alpha=0.35, lw=0)
+        ax.axhline(0, color=TXT2, lw=0.8)
+        ax.axhline(h["kote_moh"], color=S2, lw=1, ls="--")
         navn = h["navn"] if h["id"] != "NN1" else "Nordmannsnes (felles)"
-        ax.set_title(f"{navn} – {h['lengde_m']:.0f} m", loc="left", fontsize=9.5)
-        ax.set_ylim(-1, 22)
+        ax.set_title(f"{navn} – {t['lengde']:.0f} m", loc="left", fontsize=9.5)
         ax.tick_params(labelsize=8)
+        lo = min(-6, t["z_min"] - 1)
+        ax.set_ylim(lo, max(22, t["z_maks"] + 2))
     for ax in list(axs.flat)[n:]:
         ax.axis("off")
-    fig.supylabel("Kote (moh.)", color=TXT2, fontsize=9)
+    fig.supylabel("Kote (moh., NN2000)", color=TXT2, fontsize=9)
     fig.supxlabel("Avstand fra manifold (m)", color=TXT2, fontsize=9)
-    fig.suptitle("Høydeprofiler stikkledninger (forenklet fra Google Earth-målinger)", x=0.01, ha="left", fontsize=11)
+    fig.suptitle("Høydeprofiler stikkledninger (Norgeskart). Grønt felt: ingen høydedata (tørrfall/fjære). Stiplet: kote brukt for huset.",
+                 x=0.01, ha="left", fontsize=10.5)
     fig.tight_layout()
     lagre(fig, "hoydeprofiler-stikkledninger.svg")
+
+    # 2b Traseer i plan (UTM33): oversikt + utsnitt Pollen
+    farger = {"Pollholmen": S3, "Pollen": S1, "Russehamn": "#f2a600", "Nordmannsnes": "#ec4647"}
+    offs = {"P2": (-6, -12), "P6": (-6, -4), "P8": (8, -4), "PK": (8, 4), "P10": (8, -8), "P5": (-6, 6),
+            "P9": (8, 0), "P5725": (8, -4), "P17": (8, -4), "RHK": (8, 2), "NN1": (-60, 10)}
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 7.2), gridspec_kw={"width_ratios": [1.5, 1]})
+
+    def tegn(ax, merk):
+        x0 = y0 = None
+        for h in hus_m_prof:
+            t = TRASE[h["profil_csv"]]
+            xs = [p[0] for p in t["pts"]]
+            ys = [p[1] for p in t["pts"]]
+            c = farger.get(h["omrade"], S1)
+            for i in range(len(xs) - 1):
+                if t["pts"][i][2] is None or t["pts"][i + 1][2] is None:
+                    ax.plot(xs[i:i + 2], ys[i:i + 2], color="#7fbf9e", lw=7, alpha=0.5, solid_capstyle="butt")
+            ax.plot(xs, ys, color=c, lw=2)
+            ax.plot(xs[-1], ys[-1], "s", color=TXT, ms=6)
+            if h["id"] in merk:
+                navn = h["navn"] if h["id"] != "NN1" else "Nordmannsnes (2 hus)"
+                o = offs.get(h["id"], (6, 4))
+                ax.annotate(f"{navn} · {f1(h['kote_moh'])} moh.", (xs[-1], ys[-1]), o, ha="right" if o[0] < 0 else "left",
+                            textcoords="offset points", fontsize=8.5, color=TXT)
+            x0, y0 = xs[0], ys[0]
+        ax.plot(x0, y0, "o", ms=12, mfc="white", mec=TXT, mew=2, zorder=5)
+        ax.set_aspect("equal")
+        ax.set_xticks([]); ax.set_yticks([])
+        for sp in ax.spines.values():
+            sp.set_color(GRID)
+        ax.grid(False)
+        return x0, y0
+
+    def malestokk(ax, lengde):
+        xmin, xmax = ax.get_xlim(); ymin, ymax = ax.get_ylim()
+        sx, sy = xmin + (xmax - xmin) * 0.05, ymin + (ymax - ymin) * 0.05
+        ax.plot([sx, sx + lengde], [sy, sy], color=TXT, lw=3)
+        ax.text(sx + lengde / 2, sy + (ymax - ymin) * 0.02, f"{lengde} m", ha="center", fontsize=9)
+        ax.annotate("N", (xmin + (xmax - xmin) * 0.05, ymax - (ymax - ymin) * 0.04),
+                    (xmin + (xmax - xmin) * 0.05, ymax - (ymax - ymin) * 0.16), ha="center", fontsize=11,
+                    fontweight="bold", arrowprops=dict(arrowstyle="-|>", color=TXT, lw=1.5))
+
+    x0, y0 = tegn(ax1, {"RHK", "NN1"})
+    ax1.annotate("Manifold", (x0, y0), (-60, -16), textcoords="offset points", fontsize=9, fontweight="bold")
+    pad = 120
+    ax1.set_xlim(ax1.get_xlim()[0] - pad, ax1.get_xlim()[1] + pad)
+    ax1.set_ylim(ax1.get_ylim()[0] - pad, ax1.get_ylim()[1] + pad)
+    zx = (x0 - 160, x0 + 380); zy = (y0 - 500, y0 + 240)
+    from matplotlib.patches import Rectangle
+    ax1.add_patch(Rectangle((zx[0], zy[0]), zx[1] - zx[0], zy[1] - zy[0], fill=False, ec=TXT2, ls="--", lw=1))
+    ax1.text(zx[0], zy[1] + 25, "Utsnitt til høyre", fontsize=8.5, color=TXT2)
+    malestokk(ax1, 500)
+    ax1.set_title("Oversikt", loc="left", fontsize=10.5)
+
+    tegn(ax2, {"P2", "P6", "P8", "PK", "P10", "P5", "P9", "P5725", "P17"})
+    ax2.annotate("Manifold\n−2,5 moh.", (x0, y0), (-62, 6), textcoords="offset points", fontsize=9, fontweight="bold")
+    ax2.set_xlim(*zx); ax2.set_ylim(*zy)
+    malestokk(ax2, 100)
+    ax2.set_title("Utsnitt Pollen / Pollholmen", loc="left", fontsize=10.5)
+    from matplotlib.lines import Line2D
+    hnd = [Line2D([], [], color=c, lw=2, label=k) for k, c in farger.items()]
+    hnd.append(Line2D([], [], color="#7fbf9e", lw=7, alpha=0.5, label="Ingen høydedata (tørrfall/fjære)"))
+    fig.legend(handles=hnd, frameon=False, fontsize=9, loc="lower center", ncol=5)
+    fig.suptitle("Stikkledninger i plan (EUREF89 UTM33). Traseer fra Norgeskart. Hovedledningen er ikke med.",
+                 x=0.01, ha="left", fontsize=11)
+    fig.tight_layout(rect=(0, 0.05, 1, 0.96))
+    lagre(fig, "traseer-plan.svg")
 
     # 3 Trykk per hus, alternativ A
     r = summary["A"]

@@ -60,14 +60,14 @@ Se [05](05-husinstallasjon.md). Hovedkomponenter: stoppekran, tømmeventil, vann
 
 ## Mengdeliste (forprosjekt, alternativ A)
 
-Mengdene er beregnet fra målte traselengder. **Legg til 5–10 %** for slakk ved manifolden, landtak og kapp.
+Mengdene er beregnet fra traselengdene i Norgeskart og Google Earth. **Legg til 5–10 %** for slakk ved manifolden, landtak og kapp.
 
 | Pos. | Beskrivelse | Mengde | Enhet | Enhetspris | Sum |
 |---|---|---:|---|---:|---:|
 | 1 | PE100-RC Ø90 SDR11 PN16 | 2 653 | m | | |
-| 2 | PE100-RC Ø50 SDR11 PN16 (Nordmannsnes) | 2 080 | m | | |
-| 3 | PE100-RC Ø40 SDR11 PN16 (Russehamnklubben) | 782 | m | | |
-| 4 | PE100-RC Ø32 SDR11 PN16 (9 husstander + 2 × 30 m til Nordmannsnes) | 3 302 | m | | |
+| 2 | PE100-RC Ø50 SDR11 PN16 (Nordmannsnes) | 2 036 | m | | |
+| 3 | PE100-RC Ø40 SDR11 PN16 (Russehamnklubben) | 716 | m | | |
+| 4 | PE100-RC Ø32 SDR11 PN16 (9 husstander + 2 × 30 m til Nordmannsnes) | 3 069 | m | | |
 | 5 | Inntak: silkurv, oppdrift, forankring | 1 | rs | | |
 | 6 | Filterhus ved inntak (valgfritt) | 1 | stk | | |
 | 7 | Manifold komplett med ventiler, måler og fortøyning | 1 | rs | | |
@@ -86,5 +86,5 @@ Mengdene er beregnet fra målte traselengder. **Legg til 5–10 %** for slakk ve
 
 Prisene hentes inn fra leverandører og entreprenører. De står ikke i repoet, fordi de endrer seg og avhenger av tilbud.
 
-**Alternativ B:** 2 653 m Ø90, 600 m Ø63, 1 780 m Ø50, 182 m Ø40 og 1 952 m Ø32.
-**Alternativ C:** 2 653 m Ø90, 600 m Ø63, 1 480 m Ø50, 182 m Ø40 og 3 302 m Ø32.
+**Alternativ B:** 2 653 m Ø90, 595 m Ø63, 1 786 m Ø50, 226 m Ø40 og 1 974 m Ø32.
+**Alternativ C:** 2 653 m Ø90, 595 m Ø63, 1 441 m Ø50, 121 m Ø40 og 3 069 m Ø32.
