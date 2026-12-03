@@ -379,11 +379,14 @@ def figurer(summary: dict) -> None:
         "svg.hashsalt": "pollen-vannverk",
     })
 
-    def lagre(fig, navn):
-        fig.savefig(FIG / navn, format="svg", bbox_inches="tight", metadata={"Date": None})
+    def lagre(fig, navn, **marg):
+        # Fast layout (ingen tight_layout/bbox_inches="tight"): da avhenger ikke SVG-en av
+        # fontmetrikk/FreeType-versjon, og blir identisk lokalt og i CI.
+        fig.subplots_adjust(**{"left": 0.08, "right": 0.98, "bottom": 0.12, "top": 0.88, **marg})
+        fig.savefig(FIG / navn, format="svg", metadata={"Date": None})
         import os
         if os.environ.get("PNG_PREVIEW"):
-            fig.savefig(Path(os.environ["PNG_PREVIEW"]) / navn.replace(".svg", ".png"), dpi=80, bbox_inches="tight")
+            fig.savefig(Path(os.environ["PNG_PREVIEW"]) / navn.replace(".svg", ".png"), dpi=80)
         plt.close(fig)
 
     # 1 Hovedledning: høydeprofil og trykklinjer (Norgeskart-CSV)
@@ -416,7 +419,7 @@ def figurer(summary: dict) -> None:
     ax.set_ylim(min(z) - 5, 112)
     ax.set_xlim(0, L + 20)
     ax.legend(frameon=False, fontsize=8.5, loc="upper right")
-    lagre(fig, "hoydeprofil-hovedledning.svg")
+    lagre(fig, "hoydeprofil-hovedledning.svg", left=0.08, bottom=0.12, top=0.9)
 
     # 2 Høydeprofiler stikkledninger (små multipler) fra Norgeskart-CSV
     hus_m_prof = []
@@ -464,13 +467,12 @@ def figurer(summary: dict) -> None:
     fig.supxlabel("Avstand fra manifold (m)", color=TXT2, fontsize=9)
     fig.suptitle("Høydeprofiler stikkledninger (Norgeskart). Grønt felt: ingen høydedata (tørrfall/fjære). Stiplet: kote brukt for huset.",
                  x=0.01, ha="left", fontsize=10.5)
-    fig.tight_layout()
-    lagre(fig, "hoydeprofiler-stikkledninger.svg")
+    lagre(fig, "hoydeprofiler-stikkledninger.svg", left=0.06, right=0.99, bottom=0.08, top=0.9, wspace=0.25, hspace=0.45)
 
     # 2b Traseer i plan (UTM33): oversikt + utsnitt Pollen
     farger = {"Pollholmen": S3, "Pollen": S1, "Russehamn": "#f2a600", "Nordmannsnes": "#ec4647"}
     offs = {"P2": (-6, -12), "P6": (-6, -4), "P8": (8, -4), "PK": (8, 4), "P10": (8, -8), "P5": (-6, 6),
-            "P9": (8, 0), "P5725": (8, -4), "P17": (8, -4), "RHK": (8, 2), "NN1": (-60, 10)}
+            "P9": (-6, 6), "P5725": (8, -4), "P17": (8, -4), "RHK": (8, 2), "NN1": (-60, 10)}
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 7.2), gridspec_kw={"width_ratios": [1.5, 1]})
 
     def tegn(ax, merk):
@@ -531,8 +533,7 @@ def figurer(summary: dict) -> None:
     fig.legend(handles=hnd, frameon=False, fontsize=9, loc="lower center", ncol=5)
     fig.suptitle("Stikkledninger i plan (EUREF89 UTM33). Traseer fra Norgeskart. Hovedledningen er ikke med.",
                  x=0.01, ha="left", fontsize=11)
-    fig.tight_layout(rect=(0, 0.05, 1, 0.96))
-    lagre(fig, "traseer-plan.svg")
+    lagre(fig, "traseer-plan.svg", left=0.01, right=0.99, bottom=0.08, top=0.9, wspace=0.05)
 
     # 3 Trykk per hus, alternativ A
     r = summary["A"]
@@ -555,7 +556,7 @@ def figurer(summary: dict) -> None:
     ax.set_title("Alternativ A (radiell): trykk ved hver husstand", loc="left", fontsize=11, pad=24)
     ax.legend(frameon=False, fontsize=8.5, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2)
     ax.grid(axis="y", visible=False)
-    lagre(fig, "trykk-per-husstand-alt-A.svg")
+    lagre(fig, "trykk-per-husstand-alt-A.svg", left=0.2, right=0.97, bottom=0.1, top=0.86)
 
     # 4 Trykk ved verste hus som funksjon av likt forbruk, A/B/C
     fig, ax = plt.subplots(figsize=(8, 4.2))
@@ -573,7 +574,7 @@ def figurer(summary: dict) -> None:
     ax.set_xlim(0, 0.6)
     ax.set_title("Laveste trykk ved økende samtidig forbruk", loc="left", fontsize=11)
     ax.legend(frameon=False, fontsize=8.5)
-    lagre(fig, "kapasitet-alternativer.svg")
+    lagre(fig, "kapasitet-alternativer.svg", left=0.1, right=0.97, bottom=0.13, top=0.9)
 
     # 5 Beredskapsuttak per hus (A)
     fig, ax = plt.subplots(figsize=(9, 5.2))
@@ -589,7 +590,7 @@ def figurer(summary: dict) -> None:
     ax.set_title("Beredskapsuttak: ett hus, øvrige 11 bruker 0,1 l/s (alt. A)", loc="left", fontsize=11, pad=24)
     ax.legend(frameon=False, fontsize=8.5, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2)
     ax.grid(axis="y", visible=False)
-    lagre(fig, "beredskapsuttak-alt-A.svg")
+    lagre(fig, "beredskapsuttak-alt-A.svg", left=0.2, right=0.97, bottom=0.1, top=0.86)
 
 
 # ---------------------------------------------------------------- dokumentoppdatering
