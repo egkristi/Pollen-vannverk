@@ -1,6 +1,6 @@
 # Pollen vannverk
 
-Privat, selvfallsbasert vannforsyning fra **Pollvannet (102,2 moh.)** til 12 husstander i **Pollen, Pollholmen, Russehamnklubben og Nordmannsnes** i Rognsund, Alta kommune.
+Privat, selvfallsbasert vannforsyning fra **Pollvannet (<!--v:kilde_moh-->94,4<!--/v--> moh.)** til 12 husstander i **Pollen, Pollholmen, Russehamnklubben og Nordmannsnes** i Rognsund, Alta kommune.
 
 > **Status:** Forprosjekt / utkast. Lengder og høyder kommer fra Norgeskart (stikkledninger) og Google Earth (hovedledningen) og er ikke innmålt. Alle tall må verifiseres i detaljprosjekteringen før bestilling og bygging. Se [åpne avklaringer](docs/09-avklaringer-og-beslutninger.md).
 
@@ -11,32 +11,35 @@ Privat, selvfallsbasert vannforsyning fra **Pollvannet (102,2 moh.)** til 12 hus
 ## Kort fortalt
 
 - **Kilde:** Pollvannet, inntak med grovsil fortøyd i vannsøylen. Ingen strøm, ingen pumper, ren selvfallsforsyning.
-- **Hovedledning:** PE100-RC Ø90 SDR11 (PN16), 2,65 km, først bratt ned (ca. 500 m på land) og deretter langs sjøbunnen til Pollen.
-- **Fordeling:** Manifold under vann, fortøyd i hølet (ca. 5–6,7 m) ved holmen i innløpet til Pollen, der det er frostfritt. Den kan løftes til overflaten for å betjene ventilene. Hver husstand har egen ledning med egen stengeventil.
+- **Hovedledning:** PE100-RC Ø90 SDR11 (PN16), <!--v:main_L_km-->2,74<!--/v--> km, først over en terskel og bratt ned (ca. <!--v:main_land_m-->540<!--/v--> m på land) og deretter langs sjøbunnen til Pollen.
+- **Fordeling:** Manifold under vann på ca. 3 m dybde ved holmen i innløpet til Pollen, fortøyd og frostfri. Den kan flyttes 10–15 m til 4–5 m dybde om ønskelig. Den kan løftes til overflaten for å betjene ventilene. Hver husstand har egen ledning med egen stengeventil.
 - **Stikkledninger:** Graves ned gjennom tørrfallet i Pollen og i fjæra. Ø32 som standard. Hver husstand kan velge Ø40 eller Ø50. Russehamnklubben får Ø40 og Nordmannsnes (2 hus) en felles Ø50.
-- **I hvert hus:** To uttak. **Uttak 1** har fullt trykk (5–10 bar) for beredskap, slange og spyling. **Uttak 2** går via trykkreduksjonsventil (4–5 bar), filter og UV til husholdningen.
+- **I hvert hus:** To uttak. **Uttak 1** har fullt trykk (<!--v:min_A-->4,2<!--/v-->–<!--v:stat_max-->9,2<!--/v--> bar) for beredskap, slange og spyling. **Uttak 2** går via trykkreduksjonsventil (4–5 bar), filter og UV til husholdningen.
 
 ## Nøkkeltall (alternativ A, anbefalt)
 
+<!-- BEGIN auto:nokkeltall -->
 | | Verdi |
 |---|---|
-| Statisk trykk ved husene | 7,9–10,0 bar |
-| Trykk når alle 12 bruker 0,25 l/s samtidig | 5,1–7,2 bar (krav: ≥ 2 bar) |
-| Mest per husstand, alle samtidig, ≥ 2 bar overalt | ca. 0,35 l/s (21 l/min) |
-| Beredskapsuttak, ett hus, 3 bar igjen | ca. 0,7–1,1 l/s |
-| Samlet kapasitet (12 × 0,35 l/s, ≥ 2 bar overalt) | ca. 4,2 l/s |
-| Vannvolum i hovedledningen | 11,3 m³ (ca. 2,4 døgns forbruk ved full bruk) |
-| Rørmengde | 2 653 m Ø90 + 2 036 m Ø50 + 716 m Ø40 + 3 069 m Ø32 |
+| Vannflate Pollvannet (Norgeskart) | 94,4 moh. (beregnet med 93,9) |
+| Statisk trykk ved husene | 7,2–9,2 bar |
+| Trykk når alle 12 bruker 0,25 l/s samtidig | 4,2–6,4 bar (krav: ≥ 2 bar) |
+| Mest per husstand, alle samtidig, ≥ 2 bar overalt | ca. 0,33 l/s (20 l/min) |
+| Samlet kapasitet (0,33 l/s × 12) | ca. 3,9 l/s |
+| Beredskapsuttak, ett hus, 3 bar igjen | ca. 0,6–1,0 l/s |
+| Vannvolum i hovedledningen | 11,7 m³ (ca. 2,4 døgns forbruk ved full bruk) |
+| Rørmengde | 2 738 m Ø90 + 2 036 m Ø50 + 716 m Ø40 + 3 069 m Ø32 |
+<!-- END auto:nokkeltall -->
 
 Fullstendige tall står i [beregninger/resultater.md](beregninger/resultater.md).
 
 ```mermaid
 flowchart LR
-  K[(Pollvannet<br/>102,2 moh.)] --> I[Inntak<br/>grovsil + filter]
-  I -->|Ø90 · 2 653 m| M{{Manifold<br/>under vann<br/>13–14 ventiler}}
+  K[(Pollvannet)] --> I[Inntak<br/>grovsil + filter]
+  I -->|Ø90| M{{Manifold<br/>under vann<br/>13–14 ventiler}}
   M -->|Ø32–50| G[9 husstander<br/>Pollen / Pollholmen]
-  M -->|Ø40 · 716 m| R[Russehamnklubben]
-  M -->|Ø50 · 2 066 m| N[Nordmannsnes<br/>2 husstander]
+  M -->|Ø40| R[Russehamnklubben]
+  M -->|Ø50| N[Nordmannsnes<br/>2 husstander]
   G & R & N --> H[Husinstallasjon<br/>Uttak 1: fullt trykk<br/>Uttak 2: PRV + filter + UV]
 ```
 
@@ -68,7 +71,18 @@ flowchart LR
 
 ## Oppdatere beregningene
 
+GitHub Actions kjører beregningene på hver push og pull request. Er tall, tabeller eller figurer utdatert, oppdaterer arbeidsflyten dem og committer endringene automatisk (se [CI/CD](#cicd)).
+
 ```bash
 pip install matplotlib
 python3 beregninger/hydraulikk.py   # skriver beregninger/resultater.md og figurer/*.svg
 ```
+
+Tall og tabeller merket med `<!-- BEGIN auto:... -->` eller `<!--v:...-->` i dokumentene fylles inn av skriptet. Rediger dem ikke for hånd.
+
+## CI/CD
+
+| Arbeidsflyt | Når | Hva |
+|---|---|---|
+| [`bygg.yml`](.github/workflows/bygg.yml) | Hver push og pull request | Validerer inndata, kjører beregningene, oppdaterer `resultater.md`, figurer og automatiske tall i dokumentene, og sjekker lenker. Ved push committes oppdaterte filer automatisk. I pull requests feiler bygget hvis noe ikke er oppdatert. Resultatene lastes også opp som artefakt. |
+

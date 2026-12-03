@@ -7,6 +7,11 @@ skriver resultater.md og figurer (SVG) til ../figurer/.
 Metode: Darcy-Weisbach med Colebrook-White friksjonsfaktor, stasjonær strømning
 i et tre-nett (ingen sløyfer). Se docs/02-hydraulikk-og-kapasitet.md.
 
+Skriptet fyller også automatiske tall og tabeller i dokumentene:
+  <!-- BEGIN auto:navn --> ... <!-- END auto:navn -->   (blokker)
+  <!--v:navn-->...<!--/v-->                           (enkeltverdier)
+  figurer/maler/*.mal.svg med {{navn}}                (SVG-maler)
+
 Kjøring:  python3 beregninger/hydraulikk.py
 Krav:     Python 3.9+, matplotlib (kun for figurer)
 """
@@ -14,6 +19,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -53,6 +59,7 @@ def les_trase(rel: str) -> dict:
 
 
 TRASE = {}
+MAIN_TRASE = les_trase(MAIN["profil_csv"]) if "profil_csv" in MAIN else None
 for _h in DATA["husstander"]:
     if "profil_csv" in _h and _h["profil_csv"] not in TRASE:
         TRASE[_h["profil_csv"]] = les_trase(_h["profil_csv"])
@@ -340,8 +347,10 @@ def rapport() -> tuple[str, dict]:
                         (3.0, "90", "hovedledning, 3 l/s")]:
         dh, a = trykkstot_m(q, dim)
         w(f"- {txt}: Δh ≈ {dh:.0f} m ({f1(bar(dh))} bar), bølgehastighet a ≈ {a:.0f} m/s.")
-    dyp = min(t["z_min"] for t in TRASE.values()) if TRASE else P["manifold_kote_moh"]
-    w(f"- Dypeste punkt i nettet: {f1(dyp)} moh. (Nordmannsnes-ledningen). Innvendig overtrykk der er ca. {f1(bar(P['kilde_vannstand_moh'] - dyp))} bar, "
+    alle = list(TRASE.values()) + ([MAIN_TRASE] if MAIN_TRASE else [])
+    dyp = min(t["z_min"] for t in alle)
+    hvor = "hovedledningen" if MAIN_TRASE and MAIN_TRASE["z_min"] == dyp else "Nordmannsnes-ledningen"
+    w(f"- Dypeste punkt i nettet: {f1(dyp)} moh. ({hvor}). Innvendig overtrykk der er ca. {f1(bar(P['kilde_vannstand_moh'] - dyp))} bar, "
       f"men sjøen presser utenfra med ca. {f1(-dyp * 1.025 / M_PER_BAR)} bar. Røret belastes derfor med ca. {f1(bar(P['kilde_vannstand_moh'] - dyp) + dyp * 1.025 / M_PER_BAR)} bar netto, som er godt innenfor PN16.")
     stat_m = bar(P["kilde_vannstand_moh"] - P["manifold_kote_moh"])
     w(f"- Statisk innvendig trykk ved manifolden ({f1(P['manifold_kote_moh'])} moh.): ca. {f1(stat_m)} bar. "
@@ -367,38 +376,50 @@ def figurer(summary: dict) -> None:
         "axes.labelcolor": TXT2, "axes.edgecolor": GRID, "xtick.color": TXT2,
         "ytick.color": TXT2, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6,
         "axes.spines.top": False, "axes.spines.right": False, "svg.fonttype": "none",
+        "svg.hashsalt": "pollen-vannverk",
     })
 
-    def lagre(fig, navn):
-        fig.savefig(FIG / navn, format="svg", bbox_inches="tight")
+    def lagre(fig, navn, **marg):
+        # Fast layout (ingen tight_layout/bbox_inches="tight"): da avhenger ikke SVG-en av
+        # fontmetrikk/FreeType-versjon, og blir identisk lokalt og i CI.
+        fig.subplots_adjust(**{"left": 0.08, "right": 0.98, "bottom": 0.12, "top": 0.88, **marg})
+        fig.savefig(FIG / navn, format="svg", metadata={"Date": None})
         import os
         if os.environ.get("PNG_PREVIEW"):
-            fig.savefig(Path(os.environ["PNG_PREVIEW"]) / navn.replace(".svg", ".png"), dpi=80, bbox_inches="tight")
+            fig.savefig(Path(os.environ["PNG_PREVIEW"]) / navn.replace(".svg", ".png"), dpi=80)
         plt.close(fig)
 
-    # 1 Hovedledning: høydeprofil og trykklinje
-    prof = MAIN["profil"]
-    x = [p[0] for p in prof]
-    z = [p[1] for p in prof]
-    fig, ax = plt.subplots(figsize=(9, 4.2))
-    ax.fill_between(x, z, -8, color="#efe6d8", lw=0)
-    ax.plot(x, z, color=TXT2, lw=1.5, label="Terreng / sjøbunn (forenklet)")
+    # 1 Hovedledning: høydeprofil og trykklinjer (Norgeskart-CSV)
+    t = MAIN_TRASE
+    x = t["avst"]
+    z = [p[2] for p in t["pts"]]
+    L = MAIN["lengde_m"]
+    fig, ax = plt.subplots(figsize=(10, 4.6))
+    ax.fill_between(x, z, [min(z) - 5] * len(x), where=[zz >= 0 for zz in z], color="#efe6d8", lw=0, interpolate=True)
+    ax.fill_between(x, 0, z, where=[zz < 0 for zz in z], color="#dcebf7", lw=0, interpolate=True)
+    ax.plot(x, z, color=TXT2, lw=1.5, label="Terreng / sjøbunn (Norgeskart)")
     hs = P["dim_vannstand_moh"]
-    ax.plot([0, MAIN["lengde_m"]], [hs, hs], color=S1, lw=2, label="Statisk trykklinje (ingen forbruk)")
-    for q, c, lab in [(3.0, S2, "Trykklinje ved 3,0 l/s (12 × 0,25)"), (5.0, S3, "Trykklinje ved 5,0 l/s")]:
-        tap = friksjonstap(q, ROR["90"], MAIN["lengde_m"])
-        ax.plot([0, MAIN["lengde_m"]], [hs - filtertap(q), hs - filtertap(q) - tap], color=c, lw=2, label=lab)
-    ax.axhline(0, color=GRID, lw=1)
-    ax.set_xlabel("Avstand fra inntak (m)")
-    ax.set_ylabel("Kote (moh.)")
-    ax.set_title("Hovedledning Ø90 Pollvannet–manifold: høydeprofil og trykklinjer", loc="left", fontsize=11)
-    ax.annotate("Inntak Pollvannet 102,2 moh.", (0, 102.2), (60, 106), fontsize=9, color=TXT2)
-    ax.annotate("Manifold\n(under vann)", (MAIN["lengde_m"], -4), (2250, 14), fontsize=9, color=TXT2,
+    ax.plot([0, L], [hs, hs], color=S1, lw=2, label=f"Statisk trykklinje ({f1(hs)} moh.)")
+    for q, c, lab in [(3.0, S2, "Trykklinje ved 3,0 l/s (12 × 0,25)"), (4.5, S3, "Trykklinje ved 4,5 l/s")]:
+        tap = friksjonstap(q, ROR["90"], L)
+        ax.plot([0, L], [hs - filtertap(q), hs - filtertap(q) - tap], color=c, lw=2, label=lab)
+    ax.axhline(0, color=TXT2, lw=0.8)
+    vs = P["kilde_vannstand_moh"]
+    ax.axhline(vs, xmax=0.06, color=S1, lw=4, alpha=0.5)
+    imax = max(range(len(z)), key=lambda i: z[i] if x[i] < 400 else -1e9)
+    ax.annotate(f"Terskel {f1(z[imax])} moh. – {f1(z[imax] - vs)} m over vannflaten\n(hevert! ledningen må graves dypere)",
+                (x[imax], z[imax]), (x[imax] + 700, z[imax] - 40), fontsize=8.5, color=TXT,
+                arrowprops=dict(arrowstyle="-", color=TXT, lw=0.8))
+    ax.annotate(f"Pollvannet {f1(vs)} moh.", (0, vs), (10, vs - 14), fontsize=9, color=TXT2)
+    ax.annotate("Manifold", (L, P["manifold_kote_moh"]), (L - 260, 20), fontsize=9, color=TXT2,
                 arrowprops=dict(arrowstyle="-", color=TXT2, lw=0.8))
-    ax.set_ylim(-8, 118)
-    ax.set_xlim(0, MAIN["lengde_m"] + 30)
+    ax.set_xlabel("Avstand fra inntak (m)")
+    ax.set_ylabel("Kote (moh., NN2000)")
+    ax.set_title("Hovedledning Ø90 Pollvannet–manifold: høydeprofil og trykklinjer", loc="left", fontsize=11)
+    ax.set_ylim(min(z) - 5, 112)
+    ax.set_xlim(0, L + 20)
     ax.legend(frameon=False, fontsize=8.5, loc="upper right")
-    lagre(fig, "hoydeprofil-hovedledning.svg")
+    lagre(fig, "hoydeprofil-hovedledning.svg", left=0.08, bottom=0.12, top=0.9)
 
     # 2 Høydeprofiler stikkledninger (små multipler) fra Norgeskart-CSV
     hus_m_prof = []
@@ -446,13 +467,12 @@ def figurer(summary: dict) -> None:
     fig.supxlabel("Avstand fra manifold (m)", color=TXT2, fontsize=9)
     fig.suptitle("Høydeprofiler stikkledninger (Norgeskart). Grønt felt: ingen høydedata (tørrfall/fjære). Stiplet: kote brukt for huset.",
                  x=0.01, ha="left", fontsize=10.5)
-    fig.tight_layout()
-    lagre(fig, "hoydeprofiler-stikkledninger.svg")
+    lagre(fig, "hoydeprofiler-stikkledninger.svg", left=0.06, right=0.99, bottom=0.08, top=0.9, wspace=0.25, hspace=0.45)
 
     # 2b Traseer i plan (UTM33): oversikt + utsnitt Pollen
     farger = {"Pollholmen": S3, "Pollen": S1, "Russehamn": "#f2a600", "Nordmannsnes": "#ec4647"}
     offs = {"P2": (-6, -12), "P6": (-6, -4), "P8": (8, -4), "PK": (8, 4), "P10": (8, -8), "P5": (-6, 6),
-            "P9": (8, 0), "P5725": (8, -4), "P17": (8, -4), "RHK": (8, 2), "NN1": (-60, 10)}
+            "P9": (-6, 6), "P5725": (8, -4), "P17": (8, -4), "RHK": (8, 2), "NN1": (-60, 10)}
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 7.2), gridspec_kw={"width_ratios": [1.5, 1]})
 
     def tegn(ax, merk):
@@ -513,8 +533,7 @@ def figurer(summary: dict) -> None:
     fig.legend(handles=hnd, frameon=False, fontsize=9, loc="lower center", ncol=5)
     fig.suptitle("Stikkledninger i plan (EUREF89 UTM33). Traseer fra Norgeskart. Hovedledningen er ikke med.",
                  x=0.01, ha="left", fontsize=11)
-    fig.tight_layout(rect=(0, 0.05, 1, 0.96))
-    lagre(fig, "traseer-plan.svg")
+    lagre(fig, "traseer-plan.svg", left=0.01, right=0.99, bottom=0.08, top=0.9, wspace=0.05)
 
     # 3 Trykk per hus, alternativ A
     r = summary["A"]
@@ -537,7 +556,7 @@ def figurer(summary: dict) -> None:
     ax.set_title("Alternativ A (radiell): trykk ved hver husstand", loc="left", fontsize=11, pad=24)
     ax.legend(frameon=False, fontsize=8.5, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2)
     ax.grid(axis="y", visible=False)
-    lagre(fig, "trykk-per-husstand-alt-A.svg")
+    lagre(fig, "trykk-per-husstand-alt-A.svg", left=0.2, right=0.97, bottom=0.1, top=0.86)
 
     # 4 Trykk ved verste hus som funksjon av likt forbruk, A/B/C
     fig, ax = plt.subplots(figsize=(8, 4.2))
@@ -555,7 +574,7 @@ def figurer(summary: dict) -> None:
     ax.set_xlim(0, 0.6)
     ax.set_title("Laveste trykk ved økende samtidig forbruk", loc="left", fontsize=11)
     ax.legend(frameon=False, fontsize=8.5)
-    lagre(fig, "kapasitet-alternativer.svg")
+    lagre(fig, "kapasitet-alternativer.svg", left=0.1, right=0.97, bottom=0.13, top=0.9)
 
     # 5 Beredskapsuttak per hus (A)
     fig, ax = plt.subplots(figsize=(9, 5.2))
@@ -571,14 +590,223 @@ def figurer(summary: dict) -> None:
     ax.set_title("Beredskapsuttak: ett hus, øvrige 11 bruker 0,1 l/s (alt. A)", loc="left", fontsize=11, pad=24)
     ax.legend(frameon=False, fontsize=8.5, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2)
     ax.grid(axis="y", visible=False)
-    lagre(fig, "beredskapsuttak-alt-A.svg")
+    lagre(fig, "beredskapsuttak-alt-A.svg", left=0.2, right=0.97, bottom=0.1, top=0.86)
+
+
+# ---------------------------------------------------------------- dokumentoppdatering
+def tall(x, des=1):
+    """Norsk tallformat med mellomrom som tusenskille og komma som desimaltegn."""
+    if des == 0:
+        return f"{x:,.0f}".replace(",", " ")
+    return f"{x:,.{des}f}".replace(",", " ").replace(".", ",")
+
+
+def verdier_og_blokker(res: dict) -> tuple[dict, dict]:
+    A, B, C = res["A"], res["B"], res["C"]
+    V: dict[str, str] = {}
+    BL: dict[str, str] = {}
+    t = MAIN_TRASE
+    vs = P["kilde_vannstand_moh"]
+    imax = max(range(len(t["pts"])), key=lambda i: t["pts"][i][2] if t["avst"][i] < 400 and t["pts"][i][2] is not None else -1e9)
+    terskel = t["pts"][imax][2]
+    V.update({
+        "kilde_moh": tall(vs), "dim_moh": tall(P["dim_vannstand_moh"]),
+        "main_L": tall(MAIN["lengde_m"], 0), "main_L_km": tall(MAIN["lengde_m"] / 1000, 2),
+        "terskel_moh": tall(terskel), "terskel_avst": tall(t["avst"][imax], 0), "hevert_m": tall(terskel - vs),
+        "main_dyp": tall(t["z_min"]),
+        "main_land_m": tall(next(t["avst"][i] for i, p in enumerate(t["pts"]) if p[2] is not None and p[2] < 0), 0),
+    })
+    def hgl(q, avst):
+        return P["dim_vannstand_moh"] - filtertap(q) - friksjonstap(q, ROR["90"], avst)
+    V["hgl_terskel_3"] = tall(hgl(3.0, t["avst"][imax]))
+    V["terskel_dybde_3"] = tall(terskel - hgl(3.0, t["avst"][imax]) + 1.0)
+    for k, r in (("A", A), ("B", B), ("C", C)):
+        V[f"min_{k}"] = tall(min(r["dim"]["trykk"].values()))
+        V[f"maxdim_{k}"] = tall(max(r["dim"]["trykk"].values()))
+        V[f"qmaks_{k}"] = tall(r["q_maks"], 2)
+        V[f"qmaks_lmin_{k}"] = tall(r["q_maks"] * 60, 0)
+        V[f"begr_{k}"] = HUS[r["begrensende"]]["navn"]
+        V[f"q_tot_{k}"] = tall(12 * r["q_maks"], 1)
+        V[f"tap_main_dim"] = tall(r["dim"]["tap_main"])
+        m = mengder(k)
+        V[f"ror_sum_{k}"] = tall(sum(m.values()), 0)
+        for dmm in ["90", "63", "50", "40", "32"]:
+            V[f"ror_{k}_{dmm}"] = tall(m.get(dmm, 0), 0)
+    V["stat_min"] = tall(min(A["statisk"]["trykk"].values()))
+    V["stat_max"] = tall(max(A["statisk"]["trykk"].values()))
+    b3 = [A["beredskap"][h][3.0] for h in HUS_IDS]
+    V["ber_min"] = tall(min(b3)); V["ber_max"] = tall(max(b3))
+    V["ber_RHK_A"] = tall(A["beredskap"]["RHK"][3.0], 2); V["ber_RHK_C"] = tall(C["beredskap"]["RHK"][3.0], 2)
+    V["to_samtidig_A"] = tall(to_samtidig_beredskap("A", "RHK", "P9", 3.0), 2)
+    V["P9_diff_B"] = tall(A["dim"]["trykk"]["P9"] - B["dim"]["trykk"]["P9"])
+    V["ror_spart_B"] = tall((sum(mengder("A").values()) - sum(mengder("B").values())) / 1000, 1)
+    V["ror_spart_C"] = tall(sum(mengder("A").values()) - sum(mengder("C").values()), 0)
+    vm = volum_m3("90", MAIN["lengde_m"])
+    V["vol_main"] = tall(vm); V["opph_main"] = tall(vm / (12 * P["dognforbruk_m3_per_husstand"]))
+    V["stat_manifold"] = tall(bar(vs - P["manifold_kote_moh"]))
+    alle = list(TRASE.values()) + [t]
+    dyp = min(x["z_min"] for x in alle)
+    V["dyp_min"] = tall(dyp)
+    V["dyp_inn"] = tall(bar(vs - dyp)); V["dyp_ut"] = tall(-dyp * 1.025 / M_PER_BAR)
+    V["dyp_netto"] = tall(bar(vs - dyp) + dyp * 1.025 / M_PER_BAR)
+    nn = next(x for x in DATA["husstander"] if x["id"] == "NN1")
+    V["NN_L_km"] = tall(TRASE[nn["profil_csv"]]["lengde"] / 1000, 2)
+    V["P9_kote"] = tall(HUS["P9"]["kote_moh"], 0); V["RHK_kote"] = tall(HUS["RHK"]["kote_moh"])
+    V["spyl_andel"] = tall(0.05 / (12 * A["q_maks"]) * 100, 1)
+
+    # Nøkkeltall (README)
+    BL["nokkeltall"] = "\n".join([
+        "| | Verdi |", "|---|---|",
+        f"| Vannflate Pollvannet (Norgeskart) | {V['kilde_moh']} moh. (beregnet med {V['dim_moh']}) |",
+        f"| Statisk trykk ved husene | {V['stat_min']}–{V['stat_max']} bar |",
+        f"| Trykk når alle 12 bruker 0,25 l/s samtidig | {V['min_A']}–{V['maxdim_A']} bar (krav: ≥ 2 bar) |",
+        f"| Mest per husstand, alle samtidig, ≥ 2 bar overalt | ca. {V['qmaks_A']} l/s ({V['qmaks_lmin_A']} l/min) |",
+        f"| Samlet kapasitet ({V['qmaks_A']} l/s × 12) | ca. {V['q_tot_A']} l/s |",
+        f"| Beredskapsuttak, ett hus, 3 bar igjen | ca. {V['ber_min']}–{V['ber_max']} l/s |",
+        f"| Vannvolum i hovedledningen | {V['vol_main']} m³ (ca. {V['opph_main']} døgns forbruk ved full bruk) |",
+        f"| Rørmengde | {V['ror_A_90']} m Ø90 + {V['ror_A_50']} m Ø50 + {V['ror_A_40']} m Ø40 + {V['ror_A_32']} m Ø32 |",
+    ])
+    # Husstander (01)
+    rad = ["| ID | Husstand | Område | Ledning (m) | Kote brukt (moh.) | Høyeste punkt (moh.) | Dypeste punkt (moh.) | Uten data (m) | Standard dimensjon |",
+           "|---|---|---|---:|---:|---:|---:|---:|---|"]
+    dimA = {}
+    for sg in DATA["alternativer"]["A"]["segmenter"]:
+        if sg["fra"] == "M":
+            for h in sg["til_hus"]:
+                dimA[h] = sg["dim"]
+    sett = set()
+    for h in DATA["husstander"]:
+        rel = h["profil_csv"]
+        if rel in sett:
+            continue
+        sett.add(rel)
+        tr = TRASE[rel]
+        if h["id"] == "NN1":
+            rad.append(f"| NN1, NN2 | Nordmannsnes (2 hus) | Nordmannsnes | {tall(tr['lengde'], 0)} (felles) | {tall(h['kote_moh'])} | "
+                       f"{tall(tr['z_maks'])} | {tall(tr['z_min'])} | {tall(tr['uten_data'], 0)} | Ø{dimA['NN1']} felles |")
+        else:
+            rad.append(f"| {h['id']} | {h['navn']} | {h['omrade']} | {tall(tr['lengde'], 0)} | {tall(h['kote_moh'])} | "
+                       f"{tall(tr['z_maks'])} | {tall(tr['z_min'])} | {tall(tr['uten_data'], 0)} | Ø{dimA[h['id']]} |")
+    BL["husstander"] = "\n".join(rad)
+    # Tabell A (02)
+    rad = ["| Husstand | Kote (moh.) | Statisk (bar) | 12 × 0,25 l/s (bar) | Beredskap ved 3 bar (l/s) |", "|---|---:|---:|---:|---:|"]
+    for h in HUS_IDS:
+        if h == "NN2":
+            continue
+        navn = HUS[h]["navn"] if h != "NN1" else "Nordmannsnes 1 og 2"
+        rad.append(f"| {navn} | {tall(HUS[h]['kote_moh'])} | {tall(A['statisk']['trykk'][h])} | {tall(A['dim']['trykk'][h])} | {tall(A['beredskap'][h][3.0], 2)} |")
+    BL["tabell_A"] = "\n".join(rad)
+    # Hovedledning-kapasitet (02)
+    rad = ["| Samlet forbruk (l/s) | Hastighet (m/s) | Tap i hovedledning og filter (m) | Trykkhøyde ved manifold (moh.) |", "|---:|---:|---:|---:|"]
+    for q in [0.5, 1, 2, 3, 4, 5]:
+        tp = friksjonstap(q, ROR["90"], MAIN["lengde_m"]) + filtertap(q)
+        rad.append(f"| {tall(q)} | {tall(hastighet(q, ROR['90']), 2)} | {tall(tp)} | {tall(P['dim_vannstand_moh'] - tp)} |")
+    BL["hovedledning"] = "\n".join(rad)
+    # Dimensjonseksempler (02)
+    dv = dimensjonsvalg_A()
+    rad = ["| Husstand | Ø32 maks / trykk | Ø40 maks / trykk | Ø50 maks / trykk |", "|---|---|---|---|"]
+    for sid in ["A-P17", "A-P9", "A-P6", "A-RHK"]:
+        hus, r = dv[sid]
+        seg = next(x for x in DATA["alternativer"]["A"]["segmenter"] if x["id"] == sid)
+        celler = [f"{tall(r[d][0], 2)} l/s / {tall(r[d][1])} bar" for d in ["32", "40", "50"]]
+        rad.append(f"| {HUS[hus]['navn']} ({tall(seg['lengde_m'], 0)} m, {tall(HUS[hus]['kote_moh'])} moh.) | " + " | ".join(celler) + " |")
+    hus, r = dv["A-NN"]
+    seg = next(x for x in DATA["alternativer"]["A"]["segmenter"] if x["id"] == "A-NN")
+    rad.append(f"| Nordmannsnes, felles ({tall(seg['lengde_m'], 0)} m) | Ø40: {tall(r['40'][0], 2)} / {tall(r['40'][1])} bar | "
+               f"**Ø50: {tall(r['50'][0], 2)} / {tall(r['50'][1])} bar** | Ø63: {tall(r['63'][0], 2)} / {tall(r['63'][1])} bar |")
+    V["RHK_32"] = tall(dv["A-RHK"][1]["32"][1]); V["RHK_40"] = tall(dv["A-RHK"][1]["40"][1])
+    V["NN_40"] = tall(dv["A-NN"][1]["40"][1]); V["NN_50"] = tall(dv["A-NN"][1]["50"][1])
+    BL["dimensjon"] = "\n".join(rad)
+    # Sammenligning (03)
+    BL["sammenligning"] = "\n".join([
+        "| | A Radiell | B Stammer | C Hybrid |", "|---|---|---|---|",
+        f"| Laveste trykk ved 12 × 0,25 l/s | {V['min_A']} bar | {V['min_B']} bar | {V['min_C']} bar |",
+        f"| Maks likt forbruk med ≥ 2 bar | {V['qmaks_A']} l/s | {V['qmaks_B']} l/s | {V['qmaks_C']} l/s |",
+        f"| Rør totalt (inkl. hovedledning) | {V['ror_sum_A']} m | {V['ror_sum_B']} m | {V['ror_sum_C']} m |",
+        "| Skjøter/avgreininger uten tilgang | Ingen | 3 stammer, 7 avgreininger | 1 avgreining (eller manifold nr. 2) |",
+        "| Én skade rammer | 1 hus | Opptil 6 hus | 1–3 hus |",
+        "| Feilsøking | Enkel (én ventil om gangen) | Vanskelig | Enkel/middels |",
+        "| Eierskap/ansvar | Enkelt | Mer komplisert | Middels |",
+        "| Anbefaling | **Anbefalt** | Bare hvis rørmengden må ned | Vurderes for Russehamnklubben/Nordmannsnes |",
+    ])
+    # Mengdeliste rør (04)
+    BL["mengde_ror"] = "\n".join([
+        f"| 1 | PE100-RC Ø90 SDR11 PN16 | {V['ror_A_90']} | m | | |",
+        f"| 2 | PE100-RC Ø50 SDR11 PN16 (Nordmannsnes) | {V['ror_A_50']} | m | | |",
+        f"| 3 | PE100-RC Ø40 SDR11 PN16 (Russehamnklubben) | {V['ror_A_40']} | m | | |",
+        f"| 4 | PE100-RC Ø32 SDR11 PN16 (9 husstander + 2 × 30 m til Nordmannsnes) | {V['ror_A_32']} | m | | |",
+    ])
+    BL["mengde_BC"] = "\n".join([
+        f"**Alternativ B:** {V['ror_B_90']} m Ø90, {V['ror_B_63']} m Ø63, {V['ror_B_50']} m Ø50, {V['ror_B_40']} m Ø40 og {V['ror_B_32']} m Ø32.",
+        f"**Alternativ C:** {V['ror_C_90']} m Ø90, {V['ror_C_63']} m Ø63, {V['ror_C_50']} m Ø50, {V['ror_C_40']} m Ø40 og {V['ror_C_32']} m Ø32.",
+    ])
+    return V, BL
+
+
+BLOKK_RE = re.compile(r"(<!-- BEGIN auto:([a-z_]+) -->\n)(.*?)(\n<!-- END auto:\2 -->)", re.S)
+VERDI_RE = re.compile(r"(?<!`)(<!--v:([A-Za-z0-9_]+)-->)(.*?)(<!--/v-->)")
+MAL_RE = re.compile(r"\{\{([A-Za-z0-9_]+)\}\}")
+
+
+def oppdater_dokumenter(V: dict, BL: dict) -> list[str]:
+    """Fyller automatiske blokker/verdier i alle .md-filer og SVG-maler. Returnerer endrede filer."""
+    endret, mangler = [], set()
+    rot = ROOT.parent
+    for f in sorted(rot.rglob("*.md")):
+        if ".git" in f.parts or f.name == "resultater.md":
+            continue
+        gammel = f.read_text(encoding="utf-8")
+
+        def blokk(m):
+            if m.group(2) not in BL:
+                mangler.add(m.group(2))
+                return m.group(0)
+            return m.group(1) + BL[m.group(2)] + m.group(4)
+
+        def verdi(m):
+            if m.group(2) not in V:
+                mangler.add(m.group(2))
+                return m.group(0)
+            return m.group(1) + V[m.group(2)] + m.group(4)
+
+        ny = VERDI_RE.sub(verdi, BLOKK_RE.sub(blokk, gammel))
+        if ny != gammel:
+            f.write_text(ny, encoding="utf-8")
+            endret.append(str(f.relative_to(rot)))
+    for mal in sorted((FIG / "maler").glob("*.mal.svg")):
+        tekst = mal.read_text(encoding="utf-8")
+
+        def fyll(m):
+            if m.group(1) not in V:
+                mangler.add(m.group(1))
+                return m.group(0)
+            return V[m.group(1)]
+
+        ny = MAL_RE.sub(fyll, tekst)
+        ut = FIG / mal.name.replace(".mal.svg", ".svg")
+        if not ut.exists() or ut.read_text(encoding="utf-8") != ny:
+            ut.write_text(ny, encoding="utf-8")
+            endret.append(str(ut.relative_to(rot)))
+    if mangler:
+        raise SystemExit(f"Ukjente auto-nøkler i dokumentene: {sorted(mangler)}")
+    return endret
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--uten-figurer", action="store_true", help="Ikke generer figurer (raskere)")
+    ap.add_argument("--stille", action="store_true", help="Ikke skriv resultatene til terminalen")
+    args = ap.parse_args()
     tekst, summary = rapport()
     (ROOT / "resultater.md").write_text(tekst + "\n", encoding="utf-8")
-    figurer(summary)
-    print(tekst)
+    if not args.uten_figurer:
+        figurer(summary)
+    V, BL = verdier_og_blokker(summary)
+    endret = oppdater_dokumenter(V, BL)
+    if not args.stille:
+        print(tekst)
+    print(f"Oppdaterte dokumenter: {', '.join(endret) if endret else 'ingen endringer'}")
 
 
 if __name__ == "__main__":

@@ -9,9 +9,9 @@ Dette er avlest fra sjøkartet på [norgeskart.no](https://norgeskart.no/) (Kart
 | Område | Hva sjøkartet viser | Betydning |
 |---|---|---|
 | **Selve Pollen** (mellom Pollholmen og fastlandet, sør for innløpet) | Stort sett **tørrfall**: grunt område som tørrlegges ved lavvann | Stikkledningene til husene i Pollen og på Pollholmen ligger delvis i tørt ved lavvann. Om vinteren utsettes de da for kulde, isfot og isskuring. **De må graves ned i bunnen** eller beskyttes på annen måte. |
-| **Innløpet til Pollen** (nord, ved holmen) | Et dypere basseng med ca. 1,5–1,6 m og et høl på ca. **5–6,7 m** ved holmen. Grunner på 0,5 m nær land. | Det mest aktuelle stedet for manifolden. Ved ca. 5–6 m under sjøkartnull ligger den under isen og propellsonen også ved lavvann. |
-| **Innerpollen** (sør for Pollholmen) | Dypt basseng, 40–55 m. Ankringsplass er avmerket. | Ikke en del av den planlagte traseen. Hovedledningen bør ikke legges der det er ankringsplass. |
-| **Sundet vest for Pollholmen** | Smalt og grunt, med punkter på 0,5–1,8 m og bredere partier på 18–26 m | Gjelder hvis hovedledningen går her. De grunne partiene må passeres med nedgraving eller tung tildekking. |
+| **Innløpet til Pollen** (nord, ved holmen) | Et dypere basseng med ca. 1,5–1,6 m og et høl på ca. **5–6,7 m** ved holmen. Grunner på 0,5 m nær land. | Manifolden står i startpunktet for traseene på ca. 3 m dybde (besluttet). Hølet gir mulighet for å flytte den 10–15 m til 4–5 m dybde. |
+| **Innerpollen og sundet vest for Pollholmen** | Dypt basseng, 40–55 m. Ankringsplass er avmerket i Innerpollen. | Hovedledningen går her på opptil <!--v:main_dyp-->-52,8<!--/v--> moh. (Norgeskart-profilen). Traseen må legges utenom ankringsplassen og merkes i sjøkartet. |
+| **Inn mot manifolden** | Hovedledningen kommer inn fra nordvest over 5–9 m dybde | Ingen spesielle tiltak utover lodd og beskyttelse ved manifolden |
 | **Kobbebukta / Pollen nordvest** | Avmerket område med stiplet grense (akvakultur) og 15–40 m dybde | Hovedledningen skal **ikke** gå gjennom akvakulturområdet med fortøyningene der. Traseen må avklares. |
 | **Russehamna** | Ankringsplass er avmerket (1,8–14 m). Det står en lykt på holmen vest for Russehamnklubben. | Ledningene til Russehamnklubben og Nordmannsnes skal ikke ligge i ankringsområdet. Legg dem nær land og merk dem, f.eks. med "ankring forbudt". |
 | **Vintersetbukta – Nordmannsnes** | Smal grunnsone (tørrfall og 0,5–1,8 m) langs land. Ca. 15–17 m lenger ut. | Bølger og is ved landtakene. Ledningen bør ligge på 3–5 m dybde eller mer, utenfor tørrfallet, og graves ned gjennom tørrfallet. |
@@ -29,11 +29,10 @@ Alle ledninger krysser tørrfallsbeltet langs land. Mange krysser også selve Po
 
 ## Manifoldplass
 
-- **Norgeskart-profilene** starter alle i samme punkt (UTM33 ca. 793 190 / 7 822 634), på **−2,5 moh.** (NN2000). Sjøkartnull ligger typisk 1,5–2 m under NN2000 i Finnmark (sjekk i Kartverkets *Se havnivå*). Det betyr trolig **bare rundt 1 m vann ved laveste lavvann**, noe som er for grunt med tanke på sjøis og propeller.
-- Like øst for punktet, 40–90 m ut langs traseene mot Pollkaia og Pollen 9, er det **−4,8 til −5,1 moh.** Sjøkartet viser et høl på 5–6,7 m under sjøkartnull ved holmen.
-- **Anbefaling:** Plasser manifolden der det er minst ca. 3 m vann ved laveste lavvann. Bekreft plassen med lodding i fase 1. Flyttes manifolden noen titalls meter, endrer det trykket i nettet bare marginalt.
+- **Plassering (besluttet):** i startpunktet for alle traseene (UTM33 ca. 793 190 / 7 822 634), der dybden er **ca. 3 m**.
+- **Alternativ:** flytte manifolden 10–15 m til **4–5 m dybde**. Det gir større margin mot sjøis og propeller ved laveste lavvann, og endrer trykket i nettet bare marginalt.
 - **Slakk i ledningene:** For å løfte manifolden til overflaten ved høyvann trengs minst ca. 1,5 × (dybde ved høyvann) i slakk, typisk **10–15 m** per ledning. De bør ligge i en kontrollert sløyfe på bunnen.
-- **Statisk trykk** i manifolden blir ca. 10,3–10,7 bar, avhengig av dybden. Det er godt innenfor PN16.
+- **Statisk trykk** i manifolden blir ca. <!--v:stat_manifold-->9,5<!--/v--> bar. Det er godt innenfor PN16.
 - Stikkledningene går fra manifolden ut over tørrfallet i Pollen. De første ca. 20–50 m ligger på dypere vann. Deretter **graves de ned** gjennom tørrfallet til hvert landtak.
 
 ## Konsekvenser for beregningene
@@ -41,8 +40,8 @@ Alle ledninger krysser tørrfallsbeltet langs land. Mange krysser også selve Po
 - Høyde og lengde er ikke endret. Ledningene på tørrfallet ligger på ca. 0 moh. i de eksisterende høydeprofilene, og det stemmer.
 - `manifold_kote_moh` i `data.json` er satt til −2,5 (fra Norgeskart). Den brukes bare til statisk trykk i manifolden.
 - Høydeprofilene fra Norgeskart bekrefter tørrfallet. Pollholmen 6 og 8, Pollen 17 og Pollen 57/25 har 135–320 m uten høydedata i Pollen, og det er i praksis tørrfall og fjære.
-- **Nordmannsnes-ledningen** krysser bukta på opptil **ca. 32 m dybde**. Det krever kontrollert senking, lodd dimensjonert for dybden, og en skjøtemetode som tåler å bli lagt på dypt vann.
+- **Hovedledningen** ligger på opptil **<!--v:main_dyp-->-52,8<!--/v--> moh.** i Innerpollen og sundet, og **Nordmannsnes-ledningen** krysser bukta på opptil **ca. 32 m dybde**. Det krever kontrollert senking, lodd dimensjonert for dybden, og en skjøtemetode som tåler å bli lagt på dypt vann.
 
 ## Åpne punkter
 
-Se [09](09-avklaringer-og-beslutninger.md) Å3, Å5, Å14–Å16 og Å17.
+Se [09](09-avklaringer-og-beslutninger.md) Å5, Å14–Å16 og Å18.

@@ -3,7 +3,7 @@
 ## Krav som gjelder alle deler
 
 - Alle deler som er i kontakt med vann skal være **godkjent for drikkevann**, for eksempel med Nordic Poly Mark for PE-rør og deler.
-- Trykkklasse **PN16** overalt. Statisk trykk er inntil ca. 10,7 bar, og trykkstøt kommer i tillegg.
+- Trykkklasse **PN16** overalt. Statisk trykk er ca. <!--v:stat_manifold-->9,5<!--/v--> bar i manifolden, og trykkstøt kommer i tillegg. På dypt vann er det innvendige trykket høyere, men sjøen presser like mye utenfra.
 - Det som står i sjøvann skal tåle korrosjon: PE, PVC-U, syrefast stål 316/316L eller bronse som tåler sjøvann. **Ikke vanlig messing.**
 - Det som står i dagen eller i grunt vann skal tåle UV-lys og is.
 
@@ -64,16 +64,18 @@ Mengdene er beregnet fra traselengdene i Norgeskart og Google Earth. **Legg til 
 
 | Pos. | Beskrivelse | Mengde | Enhet | Enhetspris | Sum |
 |---|---|---:|---|---:|---:|
-| 1 | PE100-RC Ø90 SDR11 PN16 | 2 653 | m | | |
+<!-- BEGIN auto:mengde_ror -->
+| 1 | PE100-RC Ø90 SDR11 PN16 | 2 738 | m | | |
 | 2 | PE100-RC Ø50 SDR11 PN16 (Nordmannsnes) | 2 036 | m | | |
 | 3 | PE100-RC Ø40 SDR11 PN16 (Russehamnklubben) | 716 | m | | |
 | 4 | PE100-RC Ø32 SDR11 PN16 (9 husstander + 2 × 30 m til Nordmannsnes) | 3 069 | m | | |
+<!-- END auto:mengde_ror -->
 | 5 | Inntak: silkurv, oppdrift, forankring | 1 | rs | | |
 | 6 | Filterhus ved inntak (valgfritt) | 1 | stk | | |
 | 7 | Manifold komplett med ventiler, måler og fortøyning | 1 | rs | | |
 | 8 | Betonglodd sjøledning (antall etter detaljprosjekt) | | stk | | |
 | 9 | Skjøtedeler, elektromuffer, flenser | 1 | rs | | |
-| 10 | Grøft og frostsikring, landdel hovedledning (ca. 500 m) | 500 | m | | |
+| 10 | Grøft og frostsikring, landdel hovedledning, inkl. dyp grøft gjennom terskelen ved Pollvannet | <!--v:main_land_m-->540<!--/v--> | m | | |
 | 11 | Landtak og grøfter ved hus (11 stk.) | 11 | stk | | |
 | 11b | Nedgraving av ledninger i tørrfall i Pollen og i fjærebeltet (lengde etter oppmåling) | | m | | |
 | 12 | Lufteventil i frostfri boks (Nordmannsnes) | 1 | stk | | |
@@ -86,5 +88,6 @@ Mengdene er beregnet fra traselengdene i Norgeskart og Google Earth. **Legg til 
 
 Prisene hentes inn fra leverandører og entreprenører. De står ikke i repoet, fordi de endrer seg og avhenger av tilbud.
 
-**Alternativ B:** 2 653 m Ø90, 595 m Ø63, 1 786 m Ø50, 226 m Ø40 og 1 974 m Ø32.
-**Alternativ C:** 2 653 m Ø90, 595 m Ø63, 1 441 m Ø50, 121 m Ø40 og 3 069 m Ø32.
+<!-- BEGIN auto:mengde_BC -->
+X
+<!-- END auto:mengde_BC -->

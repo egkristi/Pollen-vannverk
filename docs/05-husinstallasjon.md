@@ -2,7 +2,7 @@
 
 Hver husstand får samme oppbygging ved innføringen, med **to uttak**:
 
-1. **Uttak 1 – fullt trykk:** til beredskap (brannslange), spyling, vanning og rengjøring. Trykket er 5–10 bar avhengig av forbruket i nettet. Vannet er **ikke UV-behandlet** og skal merkes "Ikke drikkevann" om ikke UV sitter før uttaket.
+1. **Uttak 1 – fullt trykk:** til beredskap (brannslange), spyling, vanning og rengjøring. Trykket er <!--v:min_A-->4,2<!--/v-->–<!--v:stat_max-->9,2<!--/v--> bar avhengig av forbruket i nettet og hvor høyt huset ligger. Vannet er **ikke UV-behandlet** og skal merkes "Ikke drikkevann" om ikke UV sitter før uttaket.
 2. **Uttak 2 – husholdning:** trykkreduksjonsventil (4–5 bar), deretter partikkelfilter og UV. Herfra går vannet videre til det innvendige anlegget og varmtvannsberederen.
 
 ![Husinstallasjon](../figurer/prinsipp-husinstallasjon.svg)
@@ -24,7 +24,7 @@ Hver husstand får samme oppbygging ved innføringen, med **to uttak**:
 
 ## Hvorfor to uttak
 
-- Fullt trykk på opptil ca. 10 bar er for høyt for vanlige innvendige installasjoner, men nyttig til slange og beredskap.
+- Fullt trykk på opptil ca. <!--v:stat_max-->9,2<!--/v--> bar er for høyt for vanlige innvendige installasjoner, men nyttig til slange og beredskap.
 - Trykkreduksjonsventilen og UV-en blir mindre, varer lenger og har mindre trykktap når store vannmengder til spyling og vanning ikke går gjennom dem.
 - Brannberedskap: Uttak 1 virker uavhengig av strøm i huset, fordi UV, filter og trykkreduksjon ikke sitter i veien.
 
