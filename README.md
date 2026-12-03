@@ -88,6 +88,6 @@ Tall og tabeller merket med `<!-- BEGIN auto:... -->` eller `<!--v:...-->` i dok
 
 | Arbeidsflyt | Når | Hva |
 |---|---|---|
-| [`bygg.yml`](.github/workflows/bygg.yml) (nettsted) | Push til `main` | Bygger nettstedet med MkDocs Material (`nettside/`) og publiserer det på [GitHub Pages](https://egkristi.github.io/Pollen-vannverk/). |
+| [`bygg.yml`](.github/workflows/bygg.yml) (nettsted) | Push til `main` | Bygger nettstedet med MkDocs Material (`nettside/`) og publiserer det på [GitHub Pages](https://egkristi.github.io/Pollen-vannverk/) ved å pushe til grenen `gh-pages` når innholdet er endret. |
 | [`bygg.yml`](.github/workflows/bygg.yml) | Hver push og pull request | Tegner kartene, validerer inndata, kjører beregningene, oppdaterer `resultater.md`, figurer og automatiske tall i dokumentene, og sjekker lenker. Ved push committes oppdaterte filer automatisk. I pull requests feiler bygget hvis noe ikke er oppdatert. Resultatene lastes også opp som artefakt. |
 
