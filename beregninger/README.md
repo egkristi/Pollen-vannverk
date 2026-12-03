@@ -5,14 +5,29 @@
 | [`data.json`](data.json) | Inndata: parametere, rørdimensjoner, husstander (lengde, kote, høydeprofil) og alternativene A/B/C som segmenter |
 | [`hydraulikk.py`](hydraulikk.py) | Beregningsmodell. Skriver `resultater.md` og figurene i `../figurer/` |
 | [`resultater.md`](resultater.md) | Genererte resultater. Skal ikke redigeres for hånd. |
-| [`hoydeprofiler/`](hoydeprofiler/) | Høydeprofiler (x, y, z i EUREF89 UTM33 / NN2000) per stikkledning, eksportert fra norgeskart.no. Høydedata © Kartverket (CC BY 4.0). `null` betyr at kartet mangler høyde (tørrfall/fjære). |
+| [`sjekk.py`](sjekk.py) | Kvalitetssjekk av data, lenker og maler |
+| [`requirements.txt`](requirements.txt) | Låst matplotlib-versjon, slik at figurene blir identiske lokalt og i CI |
+| [`hoydeprofiler/`](hoydeprofiler/) | Høydeprofiler (x, y, z i EUREF89 UTM33 / NN2000) for hovedledningen og hver stikkledning, eksportert fra norgeskart.no. Høydedata © Kartverket (CC BY 4.0). `null` betyr at kartet mangler høyde (tørrfall/fjære). |
 
 ## Kjøring
 
 ```bash
-pip install matplotlib
-python3 beregninger/hydraulikk.py
+pip install -r beregninger/requirements.txt
+python3 beregninger/hydraulikk.py      # beregninger, figurer og automatiske tall i dokumentene
+python3 beregninger/sjekk.py           # validerer data, lenker og maler
 ```
+
+Det samme kjøres automatisk av GitHub Actions ([`bygg.yml`](../.github/workflows/bygg.yml)) på hver push. Oppdaterte filer committes tilbake av `github-actions[bot]`.
+
+## Automatiske tall i dokumentene
+
+| Markør | Brukes til |
+|---|---|
+| `<!-- BEGIN auto:navn -->` … `<!-- END auto:navn -->` | Hele tabeller (f.eks. `nokkeltall`, `husstander`, `tabell_A`, `sammenligning`) |
+| `<!--v:navn-->…<!--/v-->` | Enkeltverdier i løpende tekst (f.eks. `min_A`, `main_L`, `kilde_moh`) |
+| `figurer/maler/*.mal.svg` med `{{navn}}` | Tegninger med tall. Den ferdige SVG-en skrives til `figurer/`. |
+
+Navnene er definert i `verdier_og_blokker()` i `hydraulikk.py`. Et ukjent navn gir feil i bygget.
 
 ## Modell
 

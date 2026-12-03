@@ -1,8 +1,8 @@
 {
- "_kommentar": "Inngangsdata for hydraulikkberegningene. Stikkledningene: lengde, høyder og trasé fra høydeprofiler eksportert fra Norgeskart.no (Kartverket, NN2000, EUREF89 UTM33) i desember 2026, lagret i hoydeprofiler/. Hovedledningen: lengde og profil fra Google Earth (forenklet). Endre her og kjør hydraulikk.py på nytt.",
+ "_kommentar": "Inngangsdata for hydraulikkberegningene. Stikkledningene: lengde, høyder og trasé fra høydeprofiler eksportert fra Norgeskart.no (Kartverket, NN2000, EUREF89 UTM33) i desember 2026, lagret i hoydeprofiler/. Hovedledningen: Pollvannet-Pollen.csv. Endre her og kjør hydraulikk.py på nytt.",
  "parametre": {
-  "kilde_vannstand_moh": 102.2,
-  "dim_vannstand_moh": 101.7,
+  "kilde_vannstand_moh": 94.4,
+  "dim_vannstand_moh": 93.9,
   "_dim_vannstand": "0,5 m margin for lav vannstand i Pollvannet (vinter/tørke). Avklares ved befaring.",
   "manifold_kote_moh": -2.5,
   "ruhet_mm": 0.007,
@@ -22,7 +22,8 @@
    2.0
   ],
   "dognforbruk_m3_per_husstand": 0.4,
-  "_manifold_kote": "Startpunktet for alle stikkledningene i Norgeskart-profilene ligger på -2,54 m (NN2000)."
+  "_manifold_kote": "Startpunktet for alle traseene i Norgeskart (-2,54 m NN2000). Dybden der er ca. 3 m (oppgitt av prosjekteier).",
+  "_kilde_vannstand": "Vannflaten i Pollvannet slik terrengmodellen i Norgeskart viser den (starten av profilen Pollvannet-Pollen.csv). Google Earth viste 102,2 moh."
  },
  "ror": {
   "_kommentar": "PE100-RC SDR11 PN16. Innvendig diameter i meter.",
@@ -33,67 +34,10 @@
   "32": 0.0262
  },
  "hovedledning": {
-  "navn": "Pollvannet–Pollen (fordelingsmanifold)",
-  "lengde_m": 2653.3,
+  "navn": "Pollvannet–manifold (Pollen)",
+  "lengde_m": 2738.3,
   "dim": "90",
-  "profil": [
-   [
-    0,
-    102.2
-   ],
-   [
-    50,
-    98
-   ],
-   [
-    100,
-    93
-   ],
-   [
-    150,
-    90
-   ],
-   [
-    200,
-    84
-   ],
-   [
-    250,
-    77
-   ],
-   [
-    300,
-    70
-   ],
-   [
-    350,
-    60
-   ],
-   [
-    400,
-    47
-   ],
-   [
-    450,
-    30
-   ],
-   [
-    480,
-    14
-   ],
-   [
-    500,
-    2
-   ],
-   [
-    520,
-    0
-   ],
-   [
-    2653.3,
-    0
-   ]
-  ]
+  "profil_csv": "hoydeprofiler/Pollvannet-Pollen.csv"
  },
  "husstander": [
   {
@@ -155,10 +99,10 @@
    "navn": "Pollen 9",
    "omrade": "Pollen",
    "lengde_m": 374.4,
-   "kote_moh": 17.0,
-   "hoyeste_punkt_moh": 17.0,
+   "kote_moh": 10.0,
+   "hoyeste_punkt_moh": 10.6,
    "profil_csv": "hoydeprofiler/Pollen_9.csv",
-   "merknad": "Norgeskart-profilen ender på 5,2 moh. (topp 10,6 m), men huset er oppgitt å ligge på 15–17 moh. 17 moh. brukes (konservativt) til det er avklart."
+   "merknad": "Profilen ender på 5,2 moh. Prosjekteier har bestemt at 10 moh. skal brukes."
   },
   {
    "id": "P5725",

@@ -5,7 +5,7 @@
   <!-- Vann -->
   <path d="M0,120 L760,120 C800,180 840,260 880,330 L0,330 Z" fill="#dcebf7"/>
   <rect x="0" y="112" width="760" height="22" fill="#f4f8fc" stroke="#9bbbd8"/>
-  <text x="12" y="106" font-size="11" fill="#666666">Vannflate ca. 102,2 moh.  –  islag vinter (opptil ca. 1 m, kontrolleres)</text>
+  <text x="12" y="106" font-size="11" fill="#666666">Vannflate ca. 94,4 moh.  –  islag vinter (opptil ca. 1 m, kontrolleres)</text>
   <!-- Bunn -->
   <path d="M0,330 L880,330 C900,360 920,390 1000,400 L1000,520 L0,520 Z" fill="#c9bba3"/>
   <path d="M0,330 L700,330" stroke="#8a7a62"/>
@@ -31,8 +31,8 @@
   <rect x="890" y="158" width="70" height="44" fill="#ffffff" stroke="#191919" stroke-width="2"/>
   <text x="897" y="176" font-size="10.5" fill="#191919">Filter-</text>
   <text x="897" y="190" font-size="10.5" fill="#191919">hus (alt.)</text>
-  <text x="700" y="80" font-size="11" fill="#191919">Utløpsterskel: ledningen skal gå ut av vannet</text>
-  <text x="700" y="95" font-size="11" fill="#191919">UNDER vannflaten (ingen hevert)</text>
+  <text x="700" y="80" font-size="11" fill="#191919">Terskel 97,9 moh. (3,5 m over vannet):</text>
+  <text x="700" y="95" font-size="11" fill="#191919">ledningen graves UNDER vannflaten (ingen hevert)</text>
   <line x1="800" y1="100" x2="850" y2="178" stroke="#191919"/>
   <text x="700" y="225" font-size="10.5" fill="#666666">Grøft gjennom terskelen, under vannflaten</text>
   <!-- Notater -->
@@ -41,7 +41,7 @@
     <text x="0" y="18">• Inntaket henger i vannsøylen – fri for bunnslam, under isen og under overflatesjikt med alger/løv.</text>
     <text x="0" y="36">• Grovsil på inntaket. Finfilter enten ved inntak (løftbart) eller hos hver husstand (anbefalt: begge, se FDV).</text>
     <text x="0" y="54">• Inntak og første del av ledningen må kunne løftes med båt for rengjøring av sil. Merkebøye sommer.</text>
-    <text x="0" y="72">• Ingen strøm: ingen pumpe, UV eller elektronikk ved inntak. Trykkhøyde 102 m gir selvfall hele veien.</text>
+    <text x="0" y="72">• Ingen strøm: ingen pumpe, UV eller elektronikk ved inntak. Ca. 93,9 m fallhøyde gir selvfall hele veien.</text>
     <text x="0" y="96" fill="#666666" font-size="10">Prinsippskisse, egen tegning – ikke i målestokk.</text>
   </g>
 </svg>

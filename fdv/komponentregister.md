@@ -9,8 +9,8 @@ Fylles ut ved bygging og holdes oppdatert. Ingen personopplysninger skal stå he
 | F-01 | Silkurv inntak | Pollvannet | | | | Vår/høst | |
 | F-02 | Forankring og oppdrift inntak | Pollvannet | | | | Hvert år | |
 | F-03 | Finfilterhus | | | | | Høst | |
-| F-04 | Hovedledning landdel | 0–500 m | PE100-RC | Ø90 SDR11 PN16 | | | Frostsikring: |
-| F-05 | Hovedledning sjødel | 500–2 653 m | PE100-RC | Ø90 SDR11 PN16 | | 5 år | Lodd: |
+| F-04 | Hovedledning landdel | 0–<!--v:main_land_m-->540<!--/v--> m | PE100-RC | Ø90 SDR11 PN16 | | | Frostsikring: |
+| F-05 | Hovedledning sjødel | <!--v:main_land_m-->540<!--/v-->–<!--v:main_L-->2 738<!--/v--> m | PE100-RC | Ø90 SDR11 PN16 | | 5 år | Lodd: |
 | F-06 | Manifold | Skjæret, Pollen | | | | Hvert år | Dybde: |
 | F-07 | Hovedventil manifold | Manifold | | Ø90 PN16 | | Hvert år | |
 | F-08 | Hovedmåler | Manifold | | | | Hvert år | Startstand: |

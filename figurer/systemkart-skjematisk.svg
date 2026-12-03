@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 820" font-family="DejaVu Sans, Arial, sans-serif">
   <title>Pollen vannverk – skjematisk systemkart (alternativ A, radiell)</title>
+  <!-- Generert fra figurer/maler/systemkart-skjematisk.mal.svg av beregninger/hydraulikk.py. Rediger malen, ikke denne filen. -->
   <desc>Egen skjematisk tegning. Ikke i målestokk. Plassering av hus og traseer er omtrentlig.</desc>
   <rect width="1000" height="820" fill="#dcebf7"/>
   <!-- Land -->
@@ -18,7 +19,7 @@
   <!-- Stedsnavn -->
   <g fill="#666666" font-size="13" font-style="italic">
     <text x="140" y="745">Pollvannet</text>
-    <text x="150" y="762" font-size="11">102,2 moh.</text>
+    <text x="150" y="762" font-size="11">94,4 moh.</text>
     <text x="285" y="610">Pollholmen</text>
     <text x="460" y="530">Pollen</text>
     <text x="585" y="122">Russehamnklubben</text>
@@ -57,7 +58,7 @@
     <text x="586" y="288">Pollkaia</text>
     <text x="596" y="342">Pollen 10</text>
     <text x="606" y="408">Pollen 5</text>
-    <text x="654" y="436">Pollen 9 (15–17 moh.)</text>
+    <text x="654" y="436">Pollen 9 (10 moh.)</text>
     <text x="614" y="480">Pollen 57/25</text>
     <text x="630" y="572">Pollen 17</text>
     <text x="624" y="170">20,8 moh.</text>
@@ -83,7 +84,7 @@
   <g transform="translate(700,622)" font-size="12" fill="#191919">
     <rect x="-12" y="-24" width="300" height="184" fill="#ffffff" stroke="#cccccc" rx="4"/>
     <text x="0" y="-4" font-weight="bold">Tegnforklaring</text>
-    <line x1="0" y1="18" x2="40" y2="18" stroke="#257de0" stroke-width="6"/><text x="50" y="22">Hovedledning Ø90, 2,65 km</text>
+    <line x1="0" y1="18" x2="40" y2="18" stroke="#257de0" stroke-width="6"/><text x="50" y="22">Hovedledning Ø90, 2,74 km</text>
     <line x1="0" y1="42" x2="40" y2="42" stroke="#00a888" stroke-width="2.5"/><text x="50" y="46">Stikkledning Ø32 (Ø40/Ø50 valgfritt)</text>
     <line x1="0" y1="66" x2="40" y2="66" stroke="#f2a600" stroke-width="3"/><text x="50" y="70">Russehamnklubben Ø40, 716 m</text>
     <line x1="0" y1="90" x2="40" y2="90" stroke="#ec4647" stroke-width="3.5"/><text x="50" y="94">Nordmannsnes Ø50, 2,07 km</text>
