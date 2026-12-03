@@ -2,6 +2,7 @@
 # - push (alle grener): oppdaterte filer committes automatisk tilbake til grenen.
 # - pull request fra fork: bygget feiler hvis noe ikke er oppdatert (kan ikke committe til forken).
 # - manuell kjøring: Actions > Bygg > Run workflow.
+# - main: nettstedet bygges med MkDocs og publiseres på GitHub Pages.
 name: Bygg
 
 on:
@@ -13,6 +14,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: bygg-${{ github.ref }}
@@ -84,6 +87,18 @@ jobs:
           echo "Klarte ikke å pushe oppdateringene" >&2
           exit 1
 
+      - name: Bygg nettsted (MkDocs)
+        run: |
+          pip install -r nettside/requirements.txt
+          python3 nettside/bygg_nettside.py
+          mkdocs build -f nettside/mkdocs.yml
+
+      - name: Last opp nettsted til GitHub Pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
       - name: Feil hvis noe ikke er oppdatert (pull request fra fork)
         if: github.event_name == 'pull_request'
         run: |
@@ -92,3 +107,17 @@ jobs:
             git status --porcelain
             exit 1
           fi
+
+  publiser:
+    needs: bygg
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # Krever at Pages er slått på: Settings > Pages > Source: GitHub Actions
+    continue-on-error: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publiser på GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4

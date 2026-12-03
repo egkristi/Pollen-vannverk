@@ -1,5 +1,7 @@
 # Pollen vannverk
 
+> 📘 **Nettsted:** all ferdig dokumentasjon er publisert på [egkristi.github.io/Pollen-vannverk](https://egkristi.github.io/Pollen-vannverk/).
+
 Privat, selvfallsbasert vannforsyning fra **Pollvannet (<!--v:kilde_moh-->94,4<!--/v--> moh.)** til 12 husstander i **Pollen, Pollholmen, Russehamnklubben og Nordmannsnes** i Rognsund, Alta kommune.
 
 > **Status:** Forprosjekt / utkast. Lengder og høyder kommer fra Norgeskart (stikkledninger) og Google Earth (hovedledningen) og er ikke innmålt. Alle tall må verifiseres i detaljprosjekteringen før bestilling og bygging. Se [åpne avklaringer](docs/09-avklaringer-og-beslutninger.md).
@@ -86,5 +88,6 @@ Tall og tabeller merket med `<!-- BEGIN auto:... -->` eller `<!--v:...-->` i dok
 
 | Arbeidsflyt | Når | Hva |
 |---|---|---|
+| [`bygg.yml`](.github/workflows/bygg.yml) (nettsted) | Push til `main` | Bygger nettstedet med MkDocs Material (`nettside/`) og publiserer det på [GitHub Pages](https://egkristi.github.io/Pollen-vannverk/). |
 | [`bygg.yml`](.github/workflows/bygg.yml) | Hver push og pull request | Tegner kartene, validerer inndata, kjører beregningene, oppdaterer `resultater.md`, figurer og automatiske tall i dokumentene, og sjekker lenker. Ved push committes oppdaterte filer automatisk. I pull requests feiler bygget hvis noe ikke er oppdatert. Resultatene lastes også opp som artefakt. |
 

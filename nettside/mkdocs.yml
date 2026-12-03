@@ -1,0 +1,103 @@
+# Nettstedet bygges av CI (se .github/workflows/bygg.yml) og publiseres på GitHub Pages.
+# Lokalt: python3 nettside/bygg_nettside.py && mkdocs serve -f nettside/mkdocs.yml
+site_name: Pollen vannverk
+site_description: Privat, selvfallsbasert vannforsyning fra Pollvannet til 12 husstander i Pollen, Rognsund (Alta kommune)
+site_url: https://egkristi.github.io/Pollen-vannverk/
+repo_url: https://github.com/egkristi/Pollen-vannverk
+repo_name: egkristi/Pollen-vannverk
+edit_uri: edit/main/
+copyright: Kartgrunnlag © Kartverket (CC BY 4.0). Dokumentasjonen bygges automatisk fra repoet.
+
+docs_dir: kilde
+site_dir: ../_site
+
+theme:
+  name: material
+  language: nb
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - navigation.footer
+    - search.highlight
+    - toc.follow
+    - content.action.view
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Mørk modus
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Lys modus
+  icon:
+    repo: fontawesome/brands/github
+
+extra_css:
+  - stiler/ekstra.css
+
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+      # Samme anker-format som GitHub (beholder æ, ø, å)
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+plugins:
+  - search:
+      lang: ["no"]
+
+validation:
+  omitted_files: warn
+  absolute_links: info
+  unrecognized_links: warn
+  anchors: warn
+
+nav:
+  - Forside: README.md
+  - Dokumentasjon:
+      - Systembeskrivelse: docs/01-systembeskrivelse.md
+      - Hydraulikk og kapasitet: docs/02-hydraulikk-og-kapasitet.md
+      - Alternativer: docs/03-alternativer.md
+      - Komponenter og materialer: docs/04-komponenter-og-materialer.md
+      - Husinstallasjon: docs/05-husinstallasjon.md
+      - Regelverk og myndigheter: docs/06-regelverk-og-myndigheter.md
+      - Prosjektplan: docs/07-prosjektplan.md
+      - Risiko: docs/08-risiko.md
+      - Avklaringer og beslutninger: docs/09-avklaringer-og-beslutninger.md
+      - Sjøtrasé og dybder: docs/10-sjotrase-og-dybder.md
+  - Kart: kart/README.md
+  - Beregninger:
+      - Om beregningene: beregninger/README.md
+      - Resultater: beregninger/resultater.md
+  - FDV:
+      - Oversikt: fdv/README.md
+      - Drift og vedlikehold: fdv/drift-og-vedlikehold.md
+      - Sjekklister: fdv/sjekklister.md
+      - Prøvetaking: fdv/provetaking.md
+      - Beredskap og avvik: fdv/beredskap-og-avvik.md
+      - Komponentregister: fdv/komponentregister.md
+      - Driftslogg: fdv/driftslogg.md
+  - Organisering:
+      - Oversikt: organisering/README.md
+      - Vedtekter (utkast): organisering/vedtekter-utkast.md
+      - Avtalemaler: organisering/avtalemaler.md
