@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" font-family="DejaVu Sans, Arial, sans-serif">
+  <title>Prinsippskisse husinstallasjon med to uttak</title>
+  <desc>Uttak 1: fullt trykk for beredskap og spyling. Uttak 2: husholdning via trykkreduksjonsventil og UV.</desc>
+  <rect width="1000" height="520" fill="#ffffff"/>
+  <defs>
+    <marker id="pil" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#257de0"/></marker>
+  </defs>
+  <!-- Husvegg -->
+  <rect x="300" y="40" width="680" height="440" fill="#fafafa" stroke="#999999" stroke-dasharray="6 4"/>
+  <text x="312" y="62" font-size="13" fill="#666666">Teknisk rom / frostfritt innføringspunkt</text>
+  <!-- Terreng -->
+  <line x1="0" y1="380" x2="300" y2="380" stroke="#8a7a62" stroke-width="2"/>
+  <text x="10" y="372" font-size="11" fill="#666666">Terreng</text>
+  <rect x="0" y="380" width="300" height="100" fill="#efe6d8"/>
+  <text x="10" y="470" font-size="11" fill="#666666">Frostfri dybde ≥ 2–2,5 m, eller isolert rør + varmekabel</text>
+  <!-- Stikkledning -->
+  <line x1="20" y1="440" x2="120" y2="440" stroke="#00a888" stroke-width="6"/>
+  <line x1="120" y1="440" x2="120" y2="300" stroke="#00a888" stroke-width="6"/>
+  <line x1="120" y1="300" x2="340" y2="300" stroke="#00a888" stroke-width="6"/>
+  <text x="135" y="405" font-size="12" fill="#191919">Stikkledning</text>
+  <text x="135" y="420" font-size="11" fill="#666666">fra manifold, PE100-RC</text>
+  <text x="135" y="434" font-size="11" fill="#666666">SDR11 PN16</text>
+  <!-- Komponenter -->
+  <g font-size="11.5" fill="#191919">
+    <!-- 1 Stoppekran -->
+    <rect x="340" y="285" width="30" height="30" fill="#ffffff" stroke="#191919" stroke-width="2"/><path d="M340,285 L370,315 M370,285 L340,315" stroke="#191919"/>
+    <text x="330" y="345">1</text>
+    <!-- 2 Tømmeventil -->
+    <line x1="390" y1="300" x2="390" y2="340" stroke="#191919" stroke-width="2"/><circle cx="390" cy="346" r="6" fill="#ffffff" stroke="#191919" stroke-width="2"/>
+    <text x="382" y="372">2</text>
+    <!-- 3 Vannmåler -->
+    <circle cx="440" cy="300" r="17" fill="#ffffff" stroke="#191919" stroke-width="2"/><text x="432" y="305" font-size="11">m³</text>
+    <text x="436" y="345">3</text>
+    <!-- 4 Grovfilter -->
+    <rect x="480" y="285" width="34" height="30" fill="#ffffff" stroke="#191919" stroke-width="2"/><path d="M484,290 L510,310 M484,310 L510,290" stroke="#999999"/>
+    <text x="492" y="345">4</text>
+    <!-- T -->
+    <line x1="370" y1="300" x2="480" y2="300" stroke="#00a888" stroke-width="5"/>
+    <line x1="514" y1="300" x2="560" y2="300" stroke="#00a888" stroke-width="5"/>
+    <circle cx="560" cy="300" r="5" fill="#191919"/>
+    <!-- Gren 1: fullt trykk -->
+    <line x1="560" y1="300" x2="560" y2="150" stroke="#ec4647" stroke-width="5"/>
+    <line x1="560" y1="150" x2="700" y2="150" stroke="#ec4647" stroke-width="5"/>
+    <rect x="600" y="135" width="30" height="30" fill="#ffffff" stroke="#191919" stroke-width="2"/><path d="M600,135 L630,165 M630,135 L600,165" stroke="#191919"/>
+    <text x="606" y="125">5</text>
+    <path d="M650,138 L680,150 L650,162 Z" fill="#ffffff" stroke="#191919" stroke-width="2"/><line x1="680" y1="138" x2="680" y2="162" stroke="#191919" stroke-width="2"/>
+    <text x="656" y="125">6</text>
+    <line x1="700" y1="150" x2="722" y2="150" stroke="#ec4647" stroke-width="5"/>
+    <circle cx="734" cy="150" r="12" fill="#ffffff" stroke="#ec4647" stroke-width="3"/>
+    <text x="756" y="146" font-weight="bold">UTTAK 1 – fullt trykk</text>
+    <text x="756" y="163" font-size="11" fill="#666666">Beredskap, slange, spyling, vanning</text>
+    <text x="756" y="178" font-size="11" fill="#666666">4,2–9,2 bar, ca. 0,6–1,0 l/s</text>
+    <!-- Gren 2: husholdning -->
+    <line x1="560" y1="300" x2="600" y2="300" stroke="#257de0" stroke-width="5"/>
+    <rect x="600" y="282" width="40" height="36" rx="18" fill="#ffffff" stroke="#191919" stroke-width="2"/><text x="606" y="305" font-size="10">PRV</text>
+    <text x="612" y="345">7</text>
+    <line x1="640" y1="300" x2="670" y2="300" stroke="#257de0" stroke-width="5"/>
+    <circle cx="684" cy="285" r="10" fill="#ffffff" stroke="#191919" stroke-width="2"/><text x="678" y="289" font-size="9">bar</text>
+    <text x="680" y="270">8</text>
+    <line x1="670" y1="300" x2="710" y2="300" stroke="#257de0" stroke-width="5"/>
+    <rect x="710" y="284" width="70" height="32" fill="#ffffff" stroke="#191919" stroke-width="2"/><text x="720" y="305" font-size="11">Filter 5 µm</text>
+    <text x="740" y="345">9</text>
+    <line x1="780" y1="300" x2="800" y2="300" stroke="#257de0" stroke-width="5"/>
+    <rect x="800" y="280" width="70" height="40" fill="#ffffff" stroke="#191919" stroke-width="2"/><text x="822" y="305" font-size="12">UV</text>
+    <text x="830" y="345">10</text>
+    <line x1="870" y1="300" x2="910" y2="300" stroke="#257de0" stroke-width="5" marker-end="url(#pil)"/>
+    <text x="756" y="232" font-weight="bold">UTTAK 2 – husholdning</text>
+    <text x="756" y="249" font-size="11" fill="#666666">Redusert til ca. 4–5 bar</text>
+    <text x="756" y="264" font-size="11" fill="#666666">Til innvendig anlegg / bereder</text>
+  </g>
+  <!-- Nummerliste -->
+  <g font-size="11" fill="#191919" transform="translate(312,425)">
+    <text x="0" y="0">1 Hovedstoppekran   2 Tømme-/prøvetakingsventil   3 Vannmåler (anbefalt)   4 Grovfilter/smussfanger</text>
+    <text x="0" y="17">5 Stengeventil, langsomt stengende   6 Tilbakestrømningssikring (NS-EN 1717) med slangekobling</text>
+    <text x="0" y="34">7 Trykkreduksjonsventil PN16, innstilt 4–5 bar   8 Manometer   9 Partikkelfilter   10 UV-aggregat (sertifisert)</text>
+  </g>
+</svg>
