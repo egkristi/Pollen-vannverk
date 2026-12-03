@@ -13,7 +13,7 @@ Pollen vannverk skal levere drikkevann og beredskapsvann til 12 husstander (boli
 | Stikkledninger | Én ledning per husstand fra manifolden (radielt). Ø32 som standard, Ø40/Ø50 valgfritt. |
 | Husinstallasjon | Stoppekran, vannmåler, grovfilter. Deretter **Uttak 1** med fullt trykk og **Uttak 2** via trykkreduksjon, filter og UV. |
 
-![Systemkart](../figurer/systemkart-skjematisk.svg)
+![Oversiktskart](../figurer/kart-oversikt.svg)
 
 ## Husstander
 
@@ -37,7 +37,9 @@ Lengder, høyder og traseer er hentet fra høydeprofiler eksportert fra norgeska
 
 **Pollen 9:** Profilen ender på 5,2 moh. Etter avklaring med prosjekteier brukes 10 moh. i beregningene.
 
-![Stikkledninger i plan](../figurer/traseer-plan.svg)
+![Pollen og Pollholmen](../figurer/kart-pollen.svg)
+
+![Russehamnklubben og Nordmannsnes](../figurer/kart-russehamn-nordmannsnes.svg)
 
 ![Høydeprofiler](../figurer/hoydeprofiler-stikkledninger.svg)
 

@@ -4,9 +4,9 @@ Privat, selvfallsbasert vannforsyning fra **Pollvannet (<!--v:kilde_moh-->94,4<!
 
 > **Status:** Forprosjekt / utkast. Lengder og høyder kommer fra Norgeskart (stikkledninger) og Google Earth (hovedledningen) og er ikke innmålt. Alle tall må verifiseres i detaljprosjekteringen før bestilling og bygging. Se [åpne avklaringer](docs/09-avklaringer-og-beslutninger.md).
 
-![Skjematisk systemkart](figurer/systemkart-skjematisk.svg)
+![Oversiktskart](figurer/kart-oversikt.svg)
 
-![Stikkledninger i plan](figurer/traseer-plan.svg)
+Kartene er tracet fra norgeskart.no og georeferert i EUREF89 UTM33. Se [kart/](kart/README.md) for metode og nøyaktighet. Detaljkart: [Pollen og Pollholmen](figurer/kart-pollen.svg) og [Russehamnklubben og Nordmannsnes](figurer/kart-russehamn-nordmannsnes.svg).
 
 ## Kort fortalt
 
@@ -60,10 +60,12 @@ flowchart LR
 | [FDV](fdv/README.md) | Forvaltning, drift og vedlikehold: årshjul, sjekklister, prøvetaking, beredskap, registre |
 | [Organisering](organisering/README.md) | Forslag til organisering, vedtekter og avtalemaler |
 | [Beregninger](beregninger/README.md) | Beregningsmodell (Python), inndata og resultater |
+| [Kart](kart/README.md) | Tracet kartgrunnlag (GeoJSON, UTM33), kartskript og nøyaktighet |
 
 ## Rettigheter og kilder til innhold
 
-- Alle figurer i `figurer/` er **egne tegninger og egne beregningsplott**. Repoet inneholder ingen kartutsnitt, flyfoto eller satellittbilder fra Google, Kartverket eller andre.
+- **Kartene** (`figurer/kart-*.svg`) er tegnet fra vektordata i `kart/data/`, som er tracet fra skjermbilder av norgeskart.no. Kartgrunnlag © Kartverket, gjengitt etter Kartverkets vilkår for fri bruk med navngivelse (CC BY 4.0). Selve skjermbildene ligger ikke i repoet.
+- Øvrige figurer i `figurer/` er egne tegninger og egne beregningsplott. Repoet inneholder ingen flyfoto eller satellittbilder fra Google eller andre.
 - Kartgrunnlag kan ses på [norgeskart.no](https://norgeskart.no/?backgroundLayer=topo&lon=793379.4061101344&lat=7821420.28936096&rotation=0&zoom=12) (Kartverket). Traseene er tegnet i et Google Earth-prosjekt med begrenset tilgang ([be om tilgang](https://earth.google.com/earth/d/1xs1vzWtgjYZZiKYpO6t2f9T4HuiuKw84?usp=sharing)).
 - Stikkledningene: høydeprofiler (x, y, z langs egne tegnede traseer) er eksportert fra norgeskart.no og ligger i `beregninger/hoydeprofiler/`. Høydedata © Kartverket, gjengitt etter Kartverkets vilkår for fri bruk med navngivelse (CC BY 4.0). Hovedledningen er målt i Google Earth og ligger som tall i `beregninger/data.json`.
 - Repoet inneholder ingen personopplysninger. Husstandene er angitt med adresse eller stedsnavn.
@@ -84,5 +86,5 @@ Tall og tabeller merket med `<!-- BEGIN auto:... -->` eller `<!--v:...-->` i dok
 
 | Arbeidsflyt | Når | Hva |
 |---|---|---|
-| [`bygg.yml`](.github/workflows/bygg.yml) | Hver push og pull request | Validerer inndata, kjører beregningene, oppdaterer `resultater.md`, figurer og automatiske tall i dokumentene, og sjekker lenker. Ved push committes oppdaterte filer automatisk. I pull requests feiler bygget hvis noe ikke er oppdatert. Resultatene lastes også opp som artefakt. |
+| [`bygg.yml`](.github/workflows/bygg.yml) | Hver push og pull request | Tegner kartene, validerer inndata, kjører beregningene, oppdaterer `resultater.md`, figurer og automatiske tall i dokumentene, og sjekker lenker. Ved push committes oppdaterte filer automatisk. I pull requests feiler bygget hvis noe ikke er oppdatert. Resultatene lastes også opp som artefakt. |
 

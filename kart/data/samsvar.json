@@ -1,0 +1,15 @@
+{
+ "oversikt": {
+  "topo_pollen_z15": 0.9847,
+  "topo_russehamnklubben_z15": 0.9769,
+  "topo_pollen_z14": 0.9811,
+  "topo_nordmannsnes_z14": 0.9876,
+  "topo_oversikt_z12": 0.9825
+ },
+ "detalj": {
+  "topo_pollen_z15": 0.9893,
+  "topo_russehamnklubben_z15": 0.9842,
+  "topo_pollen_z14": 0.9825,
+  "topo_nordmannsnes_z14": 0.9885
+ }
+}

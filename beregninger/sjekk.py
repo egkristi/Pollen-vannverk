@@ -6,6 +6,7 @@ Sjekker:
 - at lengdene i data.json stemmer med CSV-filene (innenfor 1 %)
 - at alle segmenter peker på eksisterende segmenter/husstander
 - at alle relative lenker i .md-filene peker på filer som finnes
+- at kartdataene (GeoJSON) er gyldige
 - at det ikke står igjen ufylte maler ({{...}}) i genererte SVG-er
 
 Avslutter med kode 1 ved feil.
@@ -83,6 +84,19 @@ def sjekk_lenker() -> None:
                 feil.append(f"{f.relative_to(ROT)}: død lenke {lenke}")
 
 
+def sjekk_kart() -> None:
+    for f in sorted((ROT / "kart" / "data").glob("*.geojson")):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            feil.append(f"{f.relative_to(ROT)}: ugyldig GeoJSON ({e})")
+            continue
+        for ft in d.get("features", []):
+            if ft.get("geometry", {}).get("type") not in ("Polygon", "MultiPolygon"):
+                feil.append(f"{f.relative_to(ROT)}: uventet geometri")
+                break
+
+
 def sjekk_figurer() -> None:
     for svg in (ROT / "figurer").glob("*.svg"):
         if "{{" in svg.read_text(encoding="utf-8"):
@@ -92,6 +106,7 @@ def sjekk_figurer() -> None:
 if __name__ == "__main__":
     sjekk_data()
     sjekk_lenker()
+    sjekk_kart()
     sjekk_figurer()
     if feil:
         print("Feil funnet:")

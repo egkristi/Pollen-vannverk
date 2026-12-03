@@ -39,6 +39,9 @@ jobs:
       - name: Installer avhengigheter
         run: pip install -r beregninger/requirements.txt
 
+      - name: Tegn kart
+        run: python3 kart/tegn_kart.py
+
       - name: Kjør beregninger og oppdater dokumenter
         run: python3 beregninger/hydraulikk.py --stille
 

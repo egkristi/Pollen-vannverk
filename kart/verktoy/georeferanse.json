@@ -1,0 +1,129 @@
+{
+ "_kommentar": "Georeferanse for skjermbilder fra norgeskart.no (EUREF89 UTM33). X0/Y0 = UTM-koordinat for øvre venstre hjørne av pikselen (0,0). res = meter per piksel. Skjermbildene ligger ikke i repoet.",
+ "bilder": {
+  "topo_pollen_z15": {
+   "fil": "topo_pollen_z15.png",
+   "type": "topo",
+   "prioritet": 1,
+   "X0": 792900.74,
+   "Y0": 7822661.08,
+   "res": 0.33056640625,
+   "bredde": 2028,
+   "hoyde": 1732,
+   "tørrfall_fra_topo": false
+  },
+  "topo_russehamnklubben_z15": {
+   "fil": "topo_russehamnklubben_z15.png",
+   "type": "topo",
+   "prioritet": 2,
+   "X0": 792900.74,
+   "Y0": 7823040.9,
+   "res": 0.33056640625,
+   "bredde": 2504,
+   "hoyde": 1660,
+   "tørrfall_fra_topo": false
+  },
+  "topo_pollen_z14": {
+   "fil": "topo_pollen_z14.png",
+   "type": "topo",
+   "prioritet": 3,
+   "X0": 792577.44,
+   "Y0": 7822993.3,
+   "res": 0.6611328125,
+   "bredde": 2362,
+   "hoyde": 1734,
+   "tørrfall_fra_topo": false
+  },
+  "topo_nordmannsnes_z14": {
+   "fil": "topo_nordmannsnes_z14.png",
+   "type": "topo",
+   "prioritet": 4,
+   "X0": 793043.54,
+   "Y0": 7823203.54,
+   "res": 0.6611328125,
+   "bredde": 3090,
+   "hoyde": 1728,
+   "tørrfall_fra_topo": false
+  },
+  "topo_oversikt_z12": {
+   "fil": "topo_oversikt_z12.png",
+   "type": "topo",
+   "prioritet": 5,
+   "X0": 789815.84,
+   "Y0": 7823711.48,
+   "res": 2.64453125,
+   "bredde": 2730,
+   "hoyde": 1726,
+   "tørrfall_fra_topo": false
+  },
+  "sjokart_russehamn_z14": {
+   "fil": "sjokart_russehamn_z14.png",
+   "type": "sjokart",
+   "prioritet": 6,
+   "X0": 792838.59,
+   "Y0": 7823452.79,
+   "res": 0.6611328125,
+   "bredde": 3128,
+   "hoyde": 1728
+  },
+  "sjokart_oversikt_z13": {
+   "fil": "sjokart_oversikt_z13.png",
+   "type": "sjokart",
+   "prioritet": 7,
+   "X0": 791622.44,
+   "Y0": 7823012.15,
+   "res": 1.322265625,
+   "bredde": 2752,
+   "hoyde": 1740
+  }
+ },
+ "omrader": [
+  {
+   "navn": "oversikt",
+   "bbox": [
+    791000,
+    7819900,
+    795300,
+    7823500
+   ],
+   "res": 3.0,
+   "toleranse": 2.5,
+   "minareal": 150,
+   "topo": [
+    "topo_pollen_z15",
+    "topo_russehamnklubben_z15",
+    "topo_pollen_z14",
+    "topo_nordmannsnes_z14",
+    "topo_oversikt_z12"
+   ],
+   "sjokart": [
+    "sjokart_russehamn_z14",
+    "sjokart_oversikt_z13"
+   ]
+  },
+  {
+   "navn": "detalj",
+   "bbox": [
+    792600,
+    7821950,
+    795050,
+    7823200
+   ],
+   "res": 0.75,
+   "toleranse": 0.6,
+   "minareal": 20,
+   "bygninger": true,
+   "topo": [
+    "topo_pollen_z15",
+    "topo_russehamnklubben_z15",
+    "topo_pollen_z14",
+    "topo_nordmannsnes_z14"
+   ],
+   "sjokart": [
+    "sjokart_russehamn_z14",
+    "sjokart_oversikt_z13"
+   ]
+  }
+ ],
+ "_tørrfall": "Tørrfall hentes bare fra sjøkartene (grønt felt). Grå skravur i topografisk kart er grunt vann og regnes som sjø."
+}
