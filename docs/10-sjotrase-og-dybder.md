@@ -6,6 +6,10 @@ Dette er avlest fra sjøkartet på [norgeskart.no](https://norgeskart.no/) (Kart
 
 ## Hovedfunn
 
+Tørrfallet (grønt) i kartene under er tracet fra sjøkartet på norgeskart.no.
+
+![Pollen og Pollholmen](../figurer/kart-pollen.svg)
+
 | Område | Hva sjøkartet viser | Betydning |
 |---|---|---|
 | **Selve Pollen** (mellom Pollholmen og fastlandet, sør for innløpet) | Stort sett **tørrfall**: grunt område som tørrlegges ved lavvann | Stikkledningene til husene i Pollen og på Pollholmen ligger delvis i tørt ved lavvann. Om vinteren utsettes de da for kulde, isfot og isskuring. **De må graves ned i bunnen** eller beskyttes på annen måte. |

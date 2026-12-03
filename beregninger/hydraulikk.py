@@ -469,72 +469,6 @@ def figurer(summary: dict) -> None:
                  x=0.01, ha="left", fontsize=10.5)
     lagre(fig, "hoydeprofiler-stikkledninger.svg", left=0.06, right=0.99, bottom=0.08, top=0.9, wspace=0.25, hspace=0.45)
 
-    # 2b Traseer i plan (UTM33): oversikt + utsnitt Pollen
-    farger = {"Pollholmen": S3, "Pollen": S1, "Russehamn": "#f2a600", "Nordmannsnes": "#ec4647"}
-    offs = {"P2": (-6, -12), "P6": (-6, -4), "P8": (8, -4), "PK": (8, 4), "P10": (8, -8), "P5": (-6, 6),
-            "P9": (-6, 6), "P5725": (8, -4), "P17": (8, -4), "RHK": (8, 2), "NN1": (-60, 10)}
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 7.2), gridspec_kw={"width_ratios": [1.5, 1]})
-
-    def tegn(ax, merk):
-        x0 = y0 = None
-        for h in hus_m_prof:
-            t = TRASE[h["profil_csv"]]
-            xs = [p[0] for p in t["pts"]]
-            ys = [p[1] for p in t["pts"]]
-            c = farger.get(h["omrade"], S1)
-            for i in range(len(xs) - 1):
-                if t["pts"][i][2] is None or t["pts"][i + 1][2] is None:
-                    ax.plot(xs[i:i + 2], ys[i:i + 2], color="#7fbf9e", lw=7, alpha=0.5, solid_capstyle="butt")
-            ax.plot(xs, ys, color=c, lw=2)
-            ax.plot(xs[-1], ys[-1], "s", color=TXT, ms=6)
-            if h["id"] in merk:
-                navn = h["navn"] if h["id"] != "NN1" else "Nordmannsnes (2 hus)"
-                o = offs.get(h["id"], (6, 4))
-                ax.annotate(f"{navn} · {f1(h['kote_moh'])} moh.", (xs[-1], ys[-1]), o, ha="right" if o[0] < 0 else "left",
-                            textcoords="offset points", fontsize=8.5, color=TXT)
-            x0, y0 = xs[0], ys[0]
-        ax.plot(x0, y0, "o", ms=12, mfc="white", mec=TXT, mew=2, zorder=5)
-        ax.set_aspect("equal")
-        ax.set_xticks([]); ax.set_yticks([])
-        for sp in ax.spines.values():
-            sp.set_color(GRID)
-        ax.grid(False)
-        return x0, y0
-
-    def malestokk(ax, lengde):
-        xmin, xmax = ax.get_xlim(); ymin, ymax = ax.get_ylim()
-        sx, sy = xmin + (xmax - xmin) * 0.05, ymin + (ymax - ymin) * 0.05
-        ax.plot([sx, sx + lengde], [sy, sy], color=TXT, lw=3)
-        ax.text(sx + lengde / 2, sy + (ymax - ymin) * 0.02, f"{lengde} m", ha="center", fontsize=9)
-        ax.annotate("N", (xmin + (xmax - xmin) * 0.05, ymax - (ymax - ymin) * 0.04),
-                    (xmin + (xmax - xmin) * 0.05, ymax - (ymax - ymin) * 0.16), ha="center", fontsize=11,
-                    fontweight="bold", arrowprops=dict(arrowstyle="-|>", color=TXT, lw=1.5))
-
-    x0, y0 = tegn(ax1, {"RHK", "NN1"})
-    ax1.annotate("Manifold", (x0, y0), (-60, -16), textcoords="offset points", fontsize=9, fontweight="bold")
-    pad = 120
-    ax1.set_xlim(ax1.get_xlim()[0] - pad, ax1.get_xlim()[1] + pad)
-    ax1.set_ylim(ax1.get_ylim()[0] - pad, ax1.get_ylim()[1] + pad)
-    zx = (x0 - 160, x0 + 380); zy = (y0 - 500, y0 + 240)
-    from matplotlib.patches import Rectangle
-    ax1.add_patch(Rectangle((zx[0], zy[0]), zx[1] - zx[0], zy[1] - zy[0], fill=False, ec=TXT2, ls="--", lw=1))
-    ax1.text(zx[0], zy[1] + 25, "Utsnitt til høyre", fontsize=8.5, color=TXT2)
-    malestokk(ax1, 500)
-    ax1.set_title("Oversikt", loc="left", fontsize=10.5)
-
-    tegn(ax2, {"P2", "P6", "P8", "PK", "P10", "P5", "P9", "P5725", "P17"})
-    ax2.annotate("Manifold\n−2,5 moh.", (x0, y0), (-62, 6), textcoords="offset points", fontsize=9, fontweight="bold")
-    ax2.set_xlim(*zx); ax2.set_ylim(*zy)
-    malestokk(ax2, 100)
-    ax2.set_title("Utsnitt Pollen / Pollholmen", loc="left", fontsize=10.5)
-    from matplotlib.lines import Line2D
-    hnd = [Line2D([], [], color=c, lw=2, label=k) for k, c in farger.items()]
-    hnd.append(Line2D([], [], color="#7fbf9e", lw=7, alpha=0.5, label="Ingen høydedata (tørrfall/fjære)"))
-    fig.legend(handles=hnd, frameon=False, fontsize=9, loc="lower center", ncol=5)
-    fig.suptitle("Stikkledninger i plan (EUREF89 UTM33). Traseer fra Norgeskart. Hovedledningen er ikke med.",
-                 x=0.01, ha="left", fontsize=11)
-    lagre(fig, "traseer-plan.svg", left=0.01, right=0.99, bottom=0.08, top=0.9, wspace=0.05)
-
     # 3 Trykk per hus, alternativ A
     r = summary["A"]
     navn = [HUS[h]["navn"] for h in HUS_IDS]
@@ -740,6 +674,20 @@ def verdier_og_blokker(res: dict) -> tuple[dict, dict]:
         f"**Alternativ B:** {V['ror_B_90']} m Ø90, {V['ror_B_63']} m Ø63, {V['ror_B_50']} m Ø50, {V['ror_B_40']} m Ø40 og {V['ror_B_32']} m Ø32.",
         f"**Alternativ C:** {V['ror_C_90']} m Ø90, {V['ror_C_63']} m Ø63, {V['ror_C_50']} m Ø50, {V['ror_C_40']} m Ø40 og {V['ror_C_32']} m Ø32.",
     ])
+    # Kartnøyaktighet (fra kart/data/samsvar.json, laget av kart/verktoy/trase_norgeskart.py)
+    sf = ROOT.parent / "kart" / "data" / "samsvar.json"
+    if sf.exists():
+        sv = json.loads(sf.read_text(encoding="utf-8"))
+        rad = ["| Kartområde | Kildeutsnitt | Samsvar land/vann |", "|---|---|---:|"]
+        alle_v = []
+        for omr, d in sv.items():
+            for kilde, v in d.items():
+                if v is not None:
+                    rad.append(f"| {omr} | {kilde} | {tall(v * 100, 1)} % |")
+                    alle_v.append(v)
+        BL["kart_samsvar"] = "\n".join(rad)
+        V["kart_samsvar_min"] = tall(min(alle_v) * 100, 1)
+        V["kart_samsvar_maks"] = tall(max(alle_v) * 100, 1)
     return V, BL
 
 
