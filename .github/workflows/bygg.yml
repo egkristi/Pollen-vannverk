@@ -2,7 +2,8 @@
 # - push (alle grener): oppdaterte filer committes automatisk tilbake til grenen.
 # - pull request fra fork: bygget feiler hvis noe ikke er oppdatert (kan ikke committe til forken).
 # - manuell kjøring: Actions > Bygg > Run workflow.
-# - main: nettstedet bygges med MkDocs og publiseres på GitHub Pages.
+# - main: nettstedet bygges med MkDocs og publiseres på GitHub Pages ved å pushe til grenen gh-pages
+#   (Pages er satt opp med kilde "Deploy from a branch: gh-pages"). Det pushes bare når innholdet er endret.
 name: Bygg
 
 on:
@@ -14,8 +15,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: bygg-${{ github.ref }}
@@ -93,11 +92,32 @@ jobs:
           python3 nettside/bygg_nettside.py
           mkdocs build -f nettside/mkdocs.yml
 
-      - name: Last opp nettsted til GitHub Pages
+      - name: Publiser nettsted til gh-pages (main)
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          rm -rf /tmp/gh-pages
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
+            git clone -q --depth 1 --branch gh-pages "$url" /tmp/gh-pages
+          else
+            mkdir -p /tmp/gh-pages && git -C /tmp/gh-pages init -q -b gh-pages
+          fi
+          rsync -a --delete --exclude .git _site/ /tmp/gh-pages/
+          touch /tmp/gh-pages/.nojekyll
+          cd /tmp/gh-pages
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nettstedet er uendret – ingen publisering."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Publiser nettsted fra ${GITHUB_SHA::7}"
+          git push -q "$url" HEAD:gh-pages
+          echo "Publisert: https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Feil hvis noe ikke er oppdatert (pull request fra fork)
         if: github.event_name == 'pull_request'
@@ -107,17 +127,3 @@ jobs:
             git status --porcelain
             exit 1
           fi
-
-  publiser:
-    needs: bygg
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    # Krever at Pages er slått på: Settings > Pages > Source: GitHub Actions
-    continue-on-error: true
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - name: Publiser på GitHub Pages
-        id: deploy
-        uses: actions/deploy-pages@v4
